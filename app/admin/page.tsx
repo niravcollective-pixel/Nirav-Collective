@@ -1,29 +1,39 @@
+"use client";
+import {useEffect,useState} from "react";
 import Link from "next/link";
-
-export default function AdminPage() {
-  return <main style={{minHeight:"100vh",background:"#f7f4f1",color:"#2d1a14",fontFamily:"Arial,sans-serif"}}>
-    <header style={{background:"#482015",color:"white",padding:"20px 5%",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-      <strong style={{fontFamily:"Georgia,serif",fontSize:26}}>NIRAV <span style={{fontSize:12,fontFamily:"Arial",fontWeight:400}}>ADMIN</span></strong>
-      <Link href="/" style={{fontSize:13,color:"white"}}>View storefront ↗</Link>
-    </header>
-    <section style={{padding:"38px 5%",maxWidth:1100,margin:"auto"}}>
-      <p style={{fontSize:11,letterSpacing:2,color:"#987b60"}}>STORE MANAGEMENT</p>
-      <h1 style={{fontFamily:"Georgia,serif",fontWeight:400,fontSize:36,margin:"8px 0"}}>Admin dashboard</h1>
-      <p style={{color:"#75665e",fontSize:14}}>The management workspace is being prepared. Connect Supabase before enabling product, customer and order data.</p>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:16,marginTop:28}}>
-        {["Products","Orders","Customers","Categories"].map((label)=><div key={label} style={{background:"white",padding:22,border:"1px solid #eadfd7",borderRadius:8}}>
-          <p style={{fontSize:12,color:"#806e63",margin:0}}>{label}</p><strong style={{display:"block",fontFamily:"Georgia,serif",fontSize:26,fontWeight:400,marginTop:10}}>—</strong><small style={{color:"#95867d"}}>Awaiting database connection</small>
-        </div>)}
-      </div>
-      <div style={{background:"#fff",border:"1px solid #eadfd7",borderRadius:8,padding:22,marginTop:22}}>
-        <h2 style={{fontFamily:"Georgia,serif",fontWeight:400,fontSize:21,marginTop:0}}>Next setup steps</h2>
-        <ol style={{color:"#65574f",fontSize:14,lineHeight:2}}>
-          <li>Connect Supabase project and configure environment variables.</li>
-          <li>Create secure admin authentication and role policies.</li>
-          <li>Build product create, edit, delete and image upload workflows.</li>
-          <li>Add order and customer management.</li>
-        </ol>
-      </div>
-    </section>
-  </main>;
+import {ImagePlus,Package,Tags,PanelsTopLeft,Trash2,Pencil,Plus,Save,Eye,UploadCloud} from "lucide-react";
+type Product={id:string;name:string;category:string;price:string;image:string;description:string;active:boolean};
+type Category={id:string;name:string;image:string;active:boolean};
+type Section={id:string;title:string;subtitle:string;image:string;active:boolean};
+type Data={products:Product[];categories:Category[];sections:Section[]};
+const KEY="nirav-admin-content-v1";
+const starter:Data={
+ products:[
+ {id:"1",name:"Lumina Solitaire Pendant",category:"Necklaces",price:"890",image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=85",description:"Everyday elegance",active:true},
+ {id:"2",name:"Eternity Diamond Ring",category:"Rings",price:"1250",image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=85",description:"A timeless statement",active:true}],
+ categories:["Rings","Necklaces","Earrings","Bracelets","Watches"].map((name,i)=>({id:String(i),name,image:["https://images.unsplash.com/photo-1605100804763-247f67b3557e","https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f","https://images.unsplash.com/photo-1535632066927-ab7c9ab60908","https://images.unsplash.com/photo-1611652022419-a9419f74343d","https://images.unsplash.com/photo-1523275335684-37898b6baf30"][i]+"?auto=format&fit=crop&w=600&q=85",active:true})),
+ sections:[{id:"hero",title:"Timeless Jewellery for Every You",subtitle:"Anti-Tarnish • Water Proof • Skin Friendly",image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1400&q=85",active:true},{id:"everyday",title:"Everyday Essentials",subtitle:"Simple. Elegant. Versatile.",image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85",active:true},{id:"arrivals",title:"New Arrivals",subtitle:"Fresh designs for a modern you.",image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=85",active:true}]};
+const id=()=>Math.random().toString(36).slice(2,10);
+export default function AdminPage(){
+ const [data,setData]=useState<Data>(starter),[tab,setTab]=useState("overview"),[ready,setReady]=useState(false),[edit,setEdit]=useState<Product|Category|Section|null>(null),[kind,setKind]=useState("product"),[msg,setMsg]=useState("");
+ useEffect(()=>{try{const v=localStorage.getItem(KEY);if(v)setData(JSON.parse(v));}catch{}setReady(true)},[]);
+ const save=(d:Data)=>{setData(d);localStorage.setItem(KEY,JSON.stringify(d));setMsg("Saved in this browser. Supabase is required to publish these changes to the live store.");};
+ const upload=(file:File,cb:(s:string)=>void)=>{const r=new FileReader();r.onload=()=>cb(String(r.result));r.readAsDataURL(file)};
+ const open=(k:string,v:any)=>{setKind(k);setEdit(v)};
+ const update=(field:string,value:any)=>setEdit(v=>v?{...v,[field]:value}:v);
+ const commit=(e:any)=>{e.preventDefault();if(!edit)return;const key=kind==="product"?"products":kind==="category"?"categories":"sections";const list=(data as any)[key] as any[];const exists=list.some(x=>x.id===edit.id);save({...data,[key]:exists?list.map(x=>x.id===edit.id?edit:x):[edit,...list]});setEdit(null)};
+ const remove=(k:string,item:any)=>{const key=k==="product"?"products":k==="category"?"categories":"sections";save({...data,[key]:(data as any)[key].filter((x:any)=>x.id!==item.id)})};
+ const tabs=[["overview","Overview",Eye],["products","Products",Package],["categories","Categories",Tags],["sections","Homepage sections",PanelsTopLeft]] as const;
+ if(!ready)return <p style={{padding:30}}>Loading admin…</p>;
+ return <div className="nirav-admin"><aside><Link href="/" className="admin-logo">NIRAV<small>Wear your worth · ADMIN</small></Link><p>STORE MANAGEMENT</p>{tabs.map(([v,label,Icon])=><button className={tab===v?"selected":""} key={v} onClick={()=>setTab(v)}><Icon size={17}/>{label}</button>)}<Link className="back-store" href="/">← Back to storefront</Link></aside><main><header><div><small>NIRAV COLLECTIVE</small><h1>{tabs.find(x=>x[0]===tab)?.[1]}</h1></div><Link href="/" target="_blank"><Eye size={16}/> View store</Link></header>
+ <div className="admin-alert"><b>Setup stage:</b> This admin preview stores edits in this browser only. Supabase authentication, cloud image storage and live storefront syncing must be connected before production use.</div>{msg&&<div className="admin-saved">{msg}</div>}
+ {tab==="overview"&&<><div className="admin-metrics"><div>Products<strong>{data.products.length}</strong></div><div>Categories<strong>{data.categories.length}</strong></div><div>Homepage sections<strong>{data.sections.length}</strong></div><div>Visible products<strong>{data.products.filter(x=>x.active).length}</strong></div></div><section className="admin-box"><h2>Store content manager</h2><p>Manage product names, prices, descriptions and images; category tiles; and homepage banner images and text.</p><div className="admin-actions"><button onClick={()=>{open("product",{id:id(),name:"",category:"Rings",price:"",image:"",description:"",active:true})}}><Plus/> Add product</button><button onClick={()=>open("category",{id:id(),name:"",image:"",active:true})}><ImagePlus/> Add category</button><button onClick={()=>setTab("sections")}><PanelsTopLeft/> Manage homepage</button></div></section></>}
+ {tab==="products"&&<><div className="admin-toolbar"><p>Add, edit, hide or remove products.</p><button className="primary" onClick={()=>open("product",{id:id(),name:"",category:data.categories[0]?.name||"Rings",price:"",image:"",description:"",active:true})}><Plus/> Add product</button></div><div className="admin-list">{data.products.map(p=><article key={p.id}><img src={p.image||"https://placehold.co/90"} /><div className="item-info"><b>{p.name}</b><small>{p.category} · ₹{p.price}</small><small>{p.active?"Visible":"Hidden"}</small></div><button onClick={()=>open("product",p)}><Pencil/></button><button className="delete" onClick={()=>remove("product",p)}><Trash2/></button></article>)}</div></>}
+ {tab==="categories"&&<><div className="admin-toolbar"><p>Category names and category images.</p><button className="primary" onClick={()=>open("category",{id:id(),name:"",image:"",active:true})}><Plus/> Add category</button></div><div className="admin-grid">{data.categories.map(c=><article key={c.id}><img src={c.image||"https://placehold.co/300x160"}/><b>{c.name}</b><div><button onClick={()=>open("category",c)}><Pencil/> Edit</button><button className="delete" onClick={()=>remove("category",c)}><Trash2/></button></div></article>)}</div></>}
+ {tab==="sections"&&<><div className="admin-toolbar"><p>Control the hero and promotional homepage banners.</p><button className="primary" onClick={()=>open("section",{id:id(),title:"",subtitle:"",image:"",active:true})}><Plus/> Add section</button></div><div className="admin-list">{data.sections.map(s=><article key={s.id}><img src={s.image||"https://placehold.co/180x100"}/><div className="item-info"><b>{s.title}</b><small>{s.subtitle}</small><small>{s.active?"Visible":"Hidden"}</small></div><button onClick={()=>open("section",s)}><Pencil/></button><button className="delete" onClick={()=>remove("section",s)}><Trash2/></button></article>)}</div></>}
+ </main>
+ {edit&&<div className="admin-overlay" onClick={()=>setEdit(null)}><form className="admin-editor" onClick={e=>e.stopPropagation()} onSubmit={commit}><h2>{(edit as any).name?"Edit": "Add"} {kind}</h2>
+ {kind==="product"?<><label>Product name<input required value={(edit as Product).name} onChange={e=>update("name",e.target.value)}/></label><label>Category<select value={(edit as Product).category} onChange={e=>update("category",e.target.value)}>{data.categories.map(c=><option key={c.id}>{c.name}</option>)}</select></label><label>Price (₹)<input required type="number" min="0" value={(edit as Product).price} onChange={e=>update("price",e.target.value)}/></label><label>Description<textarea value={(edit as Product).description} onChange={e=>update("description",e.target.value)}/></label></>:kind==="category"?<label>Category name<input required value={(edit as Category).name} onChange={e=>update("name",e.target.value)}/></label>:<><label>Section title<input required value={(edit as Section).title} onChange={e=>update("title",e.target.value)}/></label><label>Subtitle<input value={(edit as Section).subtitle} onChange={e=>update("subtitle",e.target.value)}/></label></>}
+ <label>Image URL<input value={(edit as any).image.startsWith("data:")?"Uploaded image":(edit as any).image} onChange={e=>update("image",e.target.value)} placeholder="https://…"/></label><label className="file-upload"><UploadCloud/> Upload image<input type="file" accept="image/*" onChange={e=>{const file=e.target.files?.[0];if(file)upload(file,s=>update("image",s))}}/></label>{(edit as any).image&&<img className="editor-preview" src={(edit as any).image}/>}<label className="visible-check"><input type="checkbox" checked={(edit as any).active} onChange={e=>update("active",e.target.checked)}/> Visible on website</label><div className="editor-buttons"><button type="button" onClick={()=>setEdit(null)}>Cancel</button><button className="primary"><Save/> Save changes</button></div></form></div>}
+ </div>
 }
