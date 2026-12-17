@@ -38,3 +38,25 @@ Sign out and sign back in after changing app metadata so the new role is include
 ## Current payment and order workflow
 
 The checkout page currently sends a guest order summary to the NIRAV WhatsApp number for manual confirmation. Razorpay online payment and automated WhatsApp notifications are not enabled yet; they require the merchant's Razorpay credentials and WhatsApp Cloud API configuration. Do not add secret credentials to GitHub.
+
+
+## 5. Product gallery
+
+The product table uses an `images text[]` field for up to four product gallery URLs. The admin product form uploads up to four JPEG, PNG or WebP files to the `nirav-media` bucket. The first image is the product-card cover image. Product detail pages use the stored gallery in the order uploaded.
+
+If this database was created before the gallery update, run the latest `supabase/setup.sql` again; it includes an idempotent `ALTER TABLE ... ADD COLUMN IF NOT EXISTS images` migration.
+
+## 6. Payment gateway rollout plan (Razorpay)
+
+The current checkout remains a WhatsApp order-confirmation flow. To turn on online payments safely:
+
+1. The merchant creates a Razorpay account and completes account/KYC activation.
+2. Add the Razorpay Key ID and Key Secret as server-only Vercel environment variables (never `NEXT_PUBLIC_*`, never GitHub).
+3. Create a server-side Next.js route that calculates the cart total from trusted product records and creates a Razorpay Order. Never trust a total supplied by the browser.
+4. Load Razorpay Checkout on the client using the returned order ID.
+5. Verify the payment signature on the server using the secret key.
+6. Add a webhook endpoint and verify its webhook signature. Use webhook events as the source of truth for payment status; do not mark an order paid from the browser callback alone.
+7. Persist orders and line items in Supabase with RLS, inventory checks, idempotency and clear pending/paid/failed/refunded states.
+8. Test success, failure, cancellation, duplicate webhook and refund cases in Razorpay Test Mode before switching to Live Mode.
+
+No Razorpay credentials have been supplied, so the live payment flow is intentionally not enabled yet.
