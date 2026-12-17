@@ -1,123 +1,39 @@
 "use client";
-
-import { useState } from "react";
+import { useEffect,useMemo,useState } from "react";
 import BrandLogo from "./brand-logo";
-import { Search, UserRound, Heart, ShoppingBag, Menu, ChevronDown, ArrowRight, Gem, Droplet, Leaf, Truck, Instagram, Mail, MessageCircle, X, Star } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { Search,UserRound,Heart,ShoppingBag,Menu,ChevronDown,ArrowRight,Gem,Droplet,Leaf,Truck,Instagram,Mail,MessageCircle,X,Star,Plus,Minus,Trash2 } from "lucide-react";
+import { formatINR } from "@/lib/store";
 
-const categories = [
-  { name: "Rings", image: "photo-1605100804763-247f67b3557e" },
-  { name: "Necklaces", image: "photo-1599643478518-a784e5dc4c8f" },
-  { name: "Earrings", image: "photo-1535632066927-ab7c9ab60908" },
-  { name: "Bracelets", image: "photo-1611652022419-a9419f74343d" },
-  { name: "Watches", image: "photo-1523275335684-37898b6baf30" },
-];
-
-const products = [
-  { name: "Lumina Solitaire Pendant", price: "₹890", old: "₹1,190", image: "photo-1599643478518-a784e5dc4c8f", rating: "128" },
-  { name: "Eternity Diamond Ring", price: "₹1,250", old: "₹1,590", image: "photo-1605100804763-247f67b3557e", rating: "89" },
-  { name: "Classic Tennis Bracelet", price: "₹1,890", old: "₹2,290", image: "photo-1611652022419-a9419f74343d", rating: "74" },
-  { name: "Halo Diamond Earrings", price: "₹1,150", old: "₹1,450", image: "photo-1535632066927-ab7c9ab60908", rating: "67" },
-];
-
-const photo = (id: string, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
-
-export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
-  const [wishlist, setWishlist] = useState<number[]>([]);
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  return (
-    <main>
-      <div className="announcement">
-        <div className="announcement-left"><span>♧ Pan India Delivery</span><i /> <span>♢ Water Proof</span><i /> <span>♡ Anti-Tarnish</span><i /> <span>✧ Hypoallergenic</span></div>
-        <div className="announcement-right">✦ Free Shipping on All Orders Over ₹1,000 ✦</div>
-      </div>
-
-      <header className="site-header">
-        <button className="mobile-menu icon-button" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-        <a className="brand" href="#" aria-label="NIRAV home"><BrandLogo /></a>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          <a className="active" href="#">Home</a>
-          <a href="#shop">Shop <ChevronDown size={13} /></a>
-          <a href="#collections">Collections <ChevronDown size={13} /></a>
-          <a href="#about">About Us</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div className="header-actions">
-          <button className="icon-button" aria-label="Search"><Search /></button>
-          <button className="icon-button" aria-label="Account"><UserRound /></button>
-          <button className="icon-button" aria-label="Wishlist"><Heart /><b>{wishlist.length}</b></button>
-          <button className="icon-button" aria-label="Shopping bag"><ShoppingBag /><b>{cartCount}</b></button>
-        </div>
-      </header>
-
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">TIMELESS BEAUTY · EVERYDAY LUXURY</p>
-          <h1>Timeless Jewellery<br />for <em>Every You</em></h1>
-          <p className="hero-sub">Anti-Tarnish <span>•</span> Water Proof <span>•</span> Skin Friendly</p>
-          <a className="button button-dark" href="#shop">Shop Collection <ArrowRight size={17} /></a>
-        </div>
-        <div className="hero-image" role="img" aria-label="Elegant gold bracelet on ivory jewellery display" />
-        <div className="hero-dots"><span /><span /><span /></div>
-      </section>
-
-      <section className="benefits" id="about">
-        <div><Gem /><p><strong>Anti-Tarnish</strong><small>Long Lasting Shine</small></p></div>
-        <div><Droplet /><p><strong>Water Proof</strong><small>Everyday Wear</small></p></div>
-        <div><Leaf /><p><strong>Hypoallergenic</strong><small>Skin Friendly</small></p></div>
-        <div><Truck /><p><strong>Pan India Delivery</strong><small>Safe &amp; Quick</small></p></div>
-      </section>
-
-      <section className="section categories-section" id="shop">
-        <div className="section-heading"><span /> <h2>Shop by Category</h2> <span /></div>
-        <div className="category-grid">
-          {categories.map((item) => <a className="category-card" href="#products" key={item.name}>
-            <img src={photo(item.image, 500)} alt={item.name} /><strong>{item.name}</strong>
-          </a>)}
-        </div>
-      </section>
-
-      <section className="section bestseller-section" id="products">
-        <div className="bestseller-intro"><p className="eyebrow">OUR CUSTOMER FAVOURITES</p><h2>Our <em>Bestsellers</em></h2><p>Customer loved pieces,<br />crafted for everyday elegance.</p><a className="button button-dark" href="#collections">View All Products <ArrowRight size={16} /></a></div>
-        <div className="product-grid">
-          {products.map((product, index) => <article className="product-card" key={product.name}>
-            <div className="product-image"><img src={photo(product.image, 650)} alt={product.name} /><button className={wishlist.includes(index) ? "wish active" : "wish"} aria-label="Add to wishlist" onClick={() => setWishlist(wishlist.includes(index) ? wishlist.filter(x => x !== index) : [...wishlist, index])}><Heart size={17} fill={wishlist.includes(index) ? "currentColor" : "none"} /></button></div>
-            <h3>{product.name}</h3><div className="price">{product.price} <del>{product.old}</del></div><div className="rating"><span>★★★★★</span> <small>({product.rating})</small></div>
-            <button className="add-cart" onClick={() => setCartCount(cartCount + 1)}>Add to bag</button>
-          </article>)}
-        </div>
-      </section>
-
-      <section className="promo-grid section" id="collections">
-        <a className="promo promo-one" href="#products"><div><p className="eyebrow">MADE FOR EVERY DAY</p><h2>Everyday<br />Essentials</h2><p>Simple. Elegant. Versatile.</p><span className="button button-dark">Shop Now <ArrowRight size={15} /></span></div></a>
-        <a className="promo promo-two" href="#products"><div><p className="eyebrow">JUST ARRIVED</p><h2>New<br /><em>Arrivals</em></h2><p>Fresh designs for a<br />modern you.</p><span className="button button-light">Explore Now <ArrowRight size={15} /></span></div></a>
-      </section>
-
-      <section className="instagram-section section">
-        <div className="section-heading"><span /><h2><Instagram size={22} /> Follow Us on Instagram</h2><span /></div>
-        <p className="insta-handle">@studio_nirav</p>
-        <div className="insta-grid">
-          {["photo-1617038220319-276d3cfab638","photo-1535632066927-ab7c9ab60908","photo-1611652022419-a9419f74343d","photo-1599643478518-a784e5dc4c8f","photo-1605100804763-247f67b3557e","photo-1611591437281-460bfbe1220a"].map((id, i) => <a href="https://www.instagram.com/studio_nirav/" target="_blank" rel="noreferrer" key={id}><img src={photo(id, 400)} alt={`NIRAV jewellery Instagram inspiration ${i + 1}`} /></a>)}
-        </div>
-      </section>
-
-      <section className="newsletter">
-        <div className="newsletter-copy"><Mail /><div><h2>Stay in the Loop</h2><p>Get updates on new collections, offers and exclusive deals.</p></div></div>
-        <form onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) setSubscribed(true); }}><input type="email" placeholder="Enter your email" value={email} onChange={e => setEmail(e.target.value)} required /><button type="submit">{subscribed ? "Thank you!" : "Subscribe"} <ArrowRight size={16} /></button></form>
-      </section>
-
-      <footer id="contact">
-        <div className="footer-brand"><a className="brand" href="#" aria-label="NIRAV home"><BrandLogo footer /></a><p>Fashion jewellery that blends modern style with everyday comfort.</p><a href="https://www.instagram.com/studio_nirav/" target="_blank" rel="noreferrer"><Instagram size={17} /> @studio_nirav</a></div>
-        <div className="footer-col"><h3>Shop</h3><a href="#products">All Products</a><a href="#shop">Rings</a><a href="#shop">Necklaces</a><a href="#shop">Earrings</a><a href="#shop">Bracelets</a><a href="#shop">Watches</a></div>
-        <div className="footer-col"><h3>Collections</h3><a href="#collections">New Arrivals</a><a href="#products">Best Sellers</a><a href="#products">Everyday Wear</a><a href="#products">Party Wear</a><a href="#products">Gift Collection</a></div>
-        <div className="footer-col"><h3>Help</h3><a href="#contact">FAQs</a><a href="#contact">Shipping &amp; Delivery</a><a href="#contact">Returns &amp; Refunds</a><a href="#contact">Track Your Order</a></div>
-        <div className="footer-col"><h3>About</h3><a href="#about">Our Story</a><a href="#contact">Contact Us</a></div>
-        <div className="footer-contact"><h3>Need Help?</h3><p>We're here for you!</p><a href="https://wa.me/917975802514"><MessageCircle size={19} /> 7975802514</a></div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} NIRAV. All rights reserved.</span><span>Privacy Policy &nbsp; | &nbsp; Terms &amp; Conditions</span></div>
-      </footer>
-    </main>
-  );
+const photo=(id:string,width=900)=>id.startsWith("http")?id:`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
+const fallbackCategories=[{name:"Rings",image:photo("photo-1605100804763-247f67b3557e",500)},{name:"Necklaces",image:photo("photo-1599643478518-a784e5dc4c8f",500)},{name:"Earrings",image:photo("photo-1535632066927-ab7c9ab60908",500)},{name:"Bracelets",image:photo("photo-1611652022419-a9419f74343d",500)},{name:"Watches",image:photo("photo-1523275335684-37898b6baf30",500)}];
+const fallbackProducts=[{id:"a",name:"Lumina Solitaire Pendant",price:890,compare_at_price:1190,image_url:photo("photo-1599643478518-a784e5dc4c8f",650),category:"Necklaces"},{id:"b",name:"Eternity Diamond Ring",price:1250,compare_at_price:1590,image_url:photo("photo-1605100804763-247f67b3557e",650),category:"Rings"},{id:"c",name:"Classic Tennis Bracelet",price:1890,compare_at_price:2290,image_url:photo("photo-1611652022419-a9419f74343d",650),category:"Bracelets"},{id:"d",name:"Halo Diamond Earrings",price:1150,compare_at_price:1450,image_url:photo("photo-1535632066927-ab7c9ab60908",650),category:"Earrings"}];
+type Product={id:string;name:string;price:number;compare_at_price:number|null;image_url:string;category:string;description?:string};
+type CartItem={product:Product;quantity:number};
+export default function Home(){
+ const [menuOpen,setMenuOpen]=useState(false),[cart,setCart]=useState<CartItem[]>([]),[wishlist,setWishlist]=useState<Product[]>([]),[searchOpen,setSearchOpen]=useState(false),[query,setQuery]=useState(""),[panel,setPanel]=useState<"cart"|"wishlist"|null>(null),[selectedCategory,setSelectedCategory]=useState("All");
+ const [products,setProducts]=useState<Product[]>(fallbackProducts),[categories,setCategories]=useState(fallbackCategories),[sections,setSections]=useState<any[]>([]);
+ const [email,setEmail]=useState(""),[subscribed,setSubscribed]=useState(false);
+ useEffect(()=>{try{setCart(JSON.parse(localStorage.getItem("nirav-cart")||"[]"));setWishlist(JSON.parse(localStorage.getItem("nirav-wishlist")||"[]"))}catch{};const supabase=createClient();Promise.all([supabase.from("products").select("*").eq("is_active",true).order("sort_order"),supabase.from("categories").select("*").eq("is_active",true).order("sort_order"),supabase.from("homepage_sections").select("*").eq("is_active",true).order("sort_order")]).then(([p,c,s])=>{if(p.data?.length)setProducts(p.data as Product[]);if(c.data?.length)setCategories(c.data.map(x=>({name:x.name,image:x.image_url})));if(s.data)setSections(s.data) }).catch(()=>{});},[]);
+ const persistCart=(v:CartItem[])=>{setCart(v);localStorage.setItem("nirav-cart",JSON.stringify(v))};
+ const persistWishlist=(v:Product[])=>{setWishlist(v);localStorage.setItem("nirav-wishlist",JSON.stringify(v))};
+ const addCart=(p:Product)=>{const found=cart.find(x=>x.product.id===p.id);persistCart(found?cart.map(x=>x.product.id===p.id?{...x,quantity:x.quantity+1}:x):[...cart,{product:p,quantity:1}]);setPanel("cart")};
+ const toggleWish=(p:Product)=>persistWishlist(wishlist.some(x=>x.id===p.id)?wishlist.filter(x=>x.id!==p.id):[...wishlist,p]);
+ const filtered=useMemo(()=>products.filter(p=>(selectedCategory==="All"||p.category===selectedCategory)&&(!query||p.name.toLowerCase().includes(query.toLowerCase())||p.category.toLowerCase().includes(query.toLowerCase()))),[products,selectedCategory,query]);
+ const total=cart.reduce((sum,x)=>sum+x.product.price*x.quantity,0);
+ const hero=sections.find(s=>s.section_key==="hero"),everyday=sections.find(s=>s.section_key==="everyday"),arrivals=sections.find(s=>s.section_key==="arrivals");
+ return <main>
+ <div className="announcement"><div className="announcement-left"><span>♧ Pan India Delivery</span><i/><span>♢ Water Proof</span><i/><span>♡ Anti-Tarnish</span><i/><span>✧ Hypoallergenic</span></div><div className="announcement-right">✦ Free Shipping on All Orders Over ₹1,000 ✦</div></div>
+ <header className="site-header"><button className="mobile-menu icon-button" aria-label="Open menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button><a className="brand" href="/" aria-label="NIRAV home"><BrandLogo/></a><nav className={menuOpen?"nav-links open":"nav-links"}><a className="active" href="/">Home</a><a href="#shop" onClick={()=>setMenuOpen(false)}>Shop <ChevronDown size={13}/></a><a href="#collections" onClick={()=>setMenuOpen(false)}>Collections <ChevronDown size={13}/></a><a href="#about" onClick={()=>setMenuOpen(false)}>About Us</a><a href="#contact" onClick={()=>setMenuOpen(false)}>Contact</a></nav><div className="header-actions"><button className="icon-button" aria-label="Search" onClick={()=>setSearchOpen(true)}><Search/></button><a className="icon-button" aria-label="Account" href="/account"><UserRound/></a><button className="icon-button" aria-label="Wishlist" onClick={()=>setPanel("wishlist")}><Heart/><b>{wishlist.length}</b></button><button className="icon-button" aria-label="Shopping bag" onClick={()=>setPanel("cart")}><ShoppingBag/><b>{cart.reduce((s,x)=>s+x.quantity,0)}</b></button></div></header>
+ <section className="hero"><div className="hero-copy"><p className="eyebrow">TIMELESS BEAUTY · EVERYDAY LUXURY</p><h1>{hero?.title||<>Timeless Jewellery<br/>for <em>Every You</em></>}</h1><p className="hero-sub">{hero?.subtitle||"Anti-Tarnish • Water Proof • Skin Friendly"}</p><a className="button button-dark" href={hero?.button_url||"#shop"}>{hero?.button_text||"Shop Collection"} <ArrowRight size={17}/></a></div><div className="hero-image" role="img" aria-label="NIRAV jewellery collection" style={hero?.image_url?{backgroundImage:`linear-gradient(90deg,#f4e9df 0%,rgba(244,233,223,.12) 25%,transparent 45%),url('${hero.image_url}')`}:{}}/><div className="hero-dots"><span/><span/><span/></div></section>
+ <section className="benefits" id="about"><div><Gem/><p><strong>Anti-Tarnish</strong><small>Long Lasting Shine</small></p></div><div><Droplet/><p><strong>Water Proof</strong><small>Everyday Wear</small></p></div><div><Leaf/><p><strong>Hypoallergenic</strong><small>Skin Friendly</small></p></div><div><Truck/><p><strong>Pan India Delivery</strong><small>Safe &amp; Quick</small></p></div></section>
+ <section className="section categories-section" id="shop"><div className="section-heading"><span/><h2>Shop by Category</h2><span/></div><div className="category-grid">{categories.map(item=><button className={selectedCategory===item.name?"category-card chosen":"category-card"} onClick={()=>{setSelectedCategory(selectedCategory===item.name?"All":item.name);document.getElementById("products")?.scrollIntoView({behavior:"smooth"})}} key={item.name}><img src={item.image} alt={item.name}/><strong>{item.name}</strong></button>)}</div></section>
+ <section className="section bestseller-section" id="products"><div className="bestseller-intro"><p className="eyebrow">OUR CUSTOMER FAVOURITES</p><h2>Our <em>Bestsellers</em></h2><p>Customer loved pieces,<br/>crafted for everyday elegance.</p><button className="button button-dark" onClick={()=>setSelectedCategory("All")}>View All Products <ArrowRight size={16}/></button><p className="active-filter">Showing: {selectedCategory}</p></div><div className="product-grid">{filtered.map(p=><article className="product-card" key={p.id}><div className="product-image"><img src={p.image_url} alt={p.name}/><button className={wishlist.some(x=>x.id===p.id)?"wish active":"wish"} aria-label="Add to wishlist" onClick={()=>toggleWish(p)}><Heart size={17} fill={wishlist.some(x=>x.id===p.id)?"currentColor":"none"}/></button></div><h3>{p.name}</h3><div className="price">{formatINR(p.price)} {p.compare_at_price&&<del>{formatINR(p.compare_at_price)}</del>}</div><div className="rating"><span>★★★★★</span> <small>New</small></div><button className="add-cart" onClick={()=>addCart(p)}>Add to bag</button></article>)}</div>{filtered.length===0&&<p className="empty-products">No products in this category yet.</p>}</section>
+ <section className="promo-grid section" id="collections"><a className="promo promo-one" href="#products" style={everyday?.image_url?{backgroundImage:`linear-gradient(90deg,rgba(250,241,232,.97),rgba(250,241,232,.2)),url('${everyday.image_url}')`}:{}}><div><p className="eyebrow">MADE FOR EVERY DAY</p><h2>{everyday?.title||<>Everyday<br/>Essentials</>}</h2><p>{everyday?.subtitle||"Simple. Elegant. Versatile."}</p><span className="button button-dark">{everyday?.button_text||"Shop Now"} <ArrowRight size={15}/></span></div></a><a className="promo promo-two" href="#products" style={arrivals?.image_url?{backgroundImage:`linear-gradient(90deg,rgba(67,31,21,.95),rgba(67,31,21,.1)),url('${arrivals.image_url}')`}:{}}><div><p className="eyebrow">JUST ARRIVED</p><h2>{arrivals?.title||<>New<br/><em>Arrivals</em></>}</h2><p>{arrivals?.subtitle||"Fresh designs for a modern you."}</p><span className="button button-light">{arrivals?.button_text||"Explore Now"} <ArrowRight size={15}/></span></div></a></section>
+ <section className="instagram-section section"><div className="section-heading"><span/><h2><Instagram size={22}/> Follow Us on Instagram</h2><span/></div><p className="insta-handle">@studio_nirav</p><div className="insta-grid">{["photo-1617038220319-276d3cfab638","photo-1535632066927-ab7c9ab60908","photo-1611652022419-a9419f74343d","photo-1599643478518-a784e5dc4c8f","photo-1605100804763-247f67b3557e","photo-1611591437281-460bfbe1220a"].map((id,i)=><a href="https://www.instagram.com/studio_nirav/" target="_blank" rel="noreferrer" key={id}><img src={photo(id,400)} alt={`NIRAV jewellery ${i+1}`}/></a>)}</div></section>
+ <section className="newsletter"><div className="newsletter-copy"><Mail/><div><h2>Stay in the Loop</h2><p>Get updates on new collections, offers and exclusive deals.</p></div></div><form onSubmit={e=>{e.preventDefault();setSubscribed(true)}}><input type="email" placeholder="Enter your email" value={email} onChange={e=>setEmail(e.target.value)} required/><button type="submit">{subscribed?"Thank you!":"Subscribe"} <ArrowRight size={16}/></button></form></section>
+ <footer id="contact"><div className="footer-brand"><a className="brand" href="/"><BrandLogo footer/></a><p>Fashion jewellery that blends modern style with everyday comfort.</p><a href="https://www.instagram.com/studio_nirav/" target="_blank" rel="noreferrer"><Instagram size={17}/> @studio_nirav</a></div><div className="footer-col"><h3>Shop</h3><a href="#products" onClick={()=>setSelectedCategory("All")}>All Products</a>{categories.map(c=><a href="#products" key={c.name} onClick={()=>setSelectedCategory(c.name)}>{c.name}</a>)}</div><div className="footer-col"><h3>Collections</h3><a href="#products">New Arrivals</a><a href="#products">Best Sellers</a><a href="#products">Everyday Wear</a><a href="#products">Gift Collection</a></div><div className="footer-col"><h3>Help</h3><a href="mailto:studio.nirav@gmail.com">FAQs</a><a href="mailto:studio.nirav@gmail.com">Shipping &amp; Delivery</a><a href="mailto:studio.nirav@gmail.com">Returns &amp; Refunds</a><a href="https://wa.me/917975802514">Track Your Order</a></div><div className="footer-col"><h3>About</h3><a href="#about">Our Story</a><a href="https://www.instagram.com/studio_nirav/">Contact Us</a></div><div className="footer-contact"><h3>Need Help?</h3><p>We're here for you!</p><a href="https://wa.me/917975802514"><MessageCircle size={19}/> 7975802514</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} NIRAV. All rights reserved.</span><span>Privacy Policy &nbsp; | &nbsp; Terms &amp; Conditions</span></div></footer>
+ {searchOpen&&<div className="store-overlay" onClick={()=>setSearchOpen(false)}><div className="store-dialog search-dialog" onClick={e=>e.stopPropagation()}><button className="close-panel" onClick={()=>setSearchOpen(false)}><X/></button><h2>Search NIRAV</h2><input autoFocus placeholder="Search jewellery, category…" value={query} onChange={e=>setQuery(e.target.value)}/><div className="search-results">{(query?products.filter(p=>p.name.toLowerCase().includes(query.toLowerCase())||p.category.toLowerCase().includes(query.toLowerCase())):products).slice(0,6).map(p=><button key={p.id} onClick={()=>{setSelectedCategory("All");setSearchOpen(false);document.getElementById("products")?.scrollIntoView({behavior:"smooth"})}}><img src={p.image_url}/><span>{p.name}<small>{formatINR(p.price)}</small></span></button>)}</div></div></div>}
+ {panel&&<div className="store-overlay" onClick={()=>setPanel(null)}><aside className="store-drawer" onClick={e=>e.stopPropagation()}><header><h2>{panel==="cart"?"Your Shopping Bag":"Your Wishlist"}</h2><button className="close-panel" onClick={()=>setPanel(null)}><X/></button></header>{panel==="cart"?cart.length? <>{cart.map(x=><div className="drawer-item" key={x.product.id}><img src={x.product.image_url}/><div><b>{x.product.name}</b><small>{formatINR(x.product.price)}</small><div className="qty"><button onClick={()=>persistCart(cart.map(y=>y.product.id===x.product.id?{...y,quantity:Math.max(1,y.quantity-1)}:y))}><Minus size={13}/></button>{x.quantity}<button onClick={()=>persistCart(cart.map(y=>y.product.id===x.product.id?{...y,quantity:y.quantity+1}:y))}><Plus size={13}/></button></div></div><button className="remove-item" onClick={()=>persistCart(cart.filter(y=>y.product.id!==x.product.id))}><Trash2 size={16}/></button></div>)}<div className="drawer-total"><b>Subtotal</b><strong>{formatINR(total)}</strong></div><p className="drawer-note">Shipping and taxes are calculated at checkout.</p><a className="button button-dark drawer-checkout" href="/checkout">Proceed to checkout <ArrowRight size={16}/></a></>:<p className="drawer-empty">Your bag is empty. Find something you love.</p>:wishlist.length?wishlist.map(p=><div className="drawer-item" key={p.id}><img src={p.image_url}/><div><b>{p.name}</b><small>{formatINR(p.price)}</small><button className="text-action" onClick={()=>addCart(p)}>Move to bag</button></div><button className="remove-item" onClick={()=>persistWishlist(wishlist.filter(x=>x.id!==p.id))}><Trash2 size={16}/></button></div>):<p className="drawer-empty">Your wishlist is empty.</p>}</aside></div>}
+ </main>
 }
