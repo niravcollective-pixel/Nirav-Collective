@@ -8,3 +8,34 @@
 .brand-image{display:block;width:148px;height:auto;max-height:58px;object-fit:contain;mix-blend-mode:multiply}
 .footer-brand .brand-image{width:128px;max-height:52px}
 @media(max-width:640px){.brand-image{width:132px;max-height:54px}.footer-brand .brand-image{width:118px}}
+
+
+/* NIRAV admin portal */
+.nirav-admin{min-height:100vh;background:#f7f5f2;color:#2d211d;display:grid;grid-template-columns:235px 1fr;font-family:'DM Sans',sans-serif}
+.nirav-admin aside{background:#351b14;color:#fff;padding:25px 16px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
+.nirav-admin .admin-logo{font:600 30px 'Playfair Display',serif;letter-spacing:-1.5px;color:#fff;display:flex;flex-direction:column;line-height:.95;padding:4px 10px 30px}
+.nirav-admin .admin-logo small{font:italic 10px 'Playfair Display',serif;letter-spacing:0;margin-top:6px}
+.nirav-admin aside>p{font-size:9px;letter-spacing:1.4px;color:#b99a88;padding:0 10px}
+.nirav-admin aside>button{width:100%;display:flex;align-items:center;gap:11px;padding:12px;border:0;border-radius:5px;background:transparent;color:#eaded7;text-align:left;font-size:12px;margin:3px 0;cursor:pointer}
+.nirav-admin aside>button.selected,.nirav-admin aside>button:hover{background:#684333;color:white}
+.nirav-admin .back-store{margin-top:auto;padding:12px;color:#d5bfb2;font-size:11px}
+.nirav-admin main{padding:34px clamp(16px,4vw,55px);max-width:1450px;width:100%;margin:auto;min-width:0}
+.nirav-admin main>header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.nirav-admin main>header small{font-size:9px;letter-spacing:1.4px;color:#987b68;font-weight:bold}
+.nirav-admin main>header h1{font:500 32px 'Playfair Display',serif;margin:5px 0}
+.nirav-admin main>header>a{display:flex;align-items:center;gap:7px;border:1px solid #e5ddd6;background:white;border-radius:5px;padding:10px 13px;font-size:11px}
+.admin-alert{padding:12px 14px;border:1px solid #e7d6bd;background:#fff8ed;border-radius:6px;font-size:11px;color:#72512d;margin-bottom:20px;line-height:1.5}
+.admin-saved{padding:11px 14px;background:#edf6ed;color:#315d32;border-radius:5px;font-size:11px;margin-bottom:15px}
+.admin-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}
+.admin-metrics>div,.admin-box,.admin-list,.admin-grid>article{background:white;border:1px solid #eee6df;border-radius:7px}
+.admin-metrics>div{padding:19px;font-size:11px;color:#82736a}.admin-metrics strong{display:block;font:500 29px 'Playfair Display',serif;color:#2d211d;margin-top:8px}
+.admin-box{padding:24px}.admin-box h2{font:500 22px 'Playfair Display',serif;margin:0 0 8px}.admin-box p,.admin-toolbar p{font-size:12px;color:#74675f;line-height:1.6}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.admin-actions button,.admin-list article>button,.admin-grid article button,.editor-buttons button{display:inline-flex;align-items:center;gap:7px;background:#f8f4f0;border:1px solid #e8ddd4;border-radius:5px;padding:10px 13px;color:#4b2c20;font-size:11px;cursor:pointer}
+.admin-actions svg,.admin-toolbar svg,.admin-list svg,.admin-grid svg,.editor-buttons svg{width:15px;height:15px}
+.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+.nirav-admin .primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#482015;color:white;border:1px solid #482015;border-radius:5px;padding:10px 14px;font-size:11px;font-weight:600;cursor:pointer}
+.admin-list{overflow:hidden}.admin-list article{display:flex;align-items:center;gap:13px;padding:11px 14px;border-bottom:1px solid #f0ebe6}.admin-list article:last-child{border-bottom:0}.admin-list article>img{width:62px;height:62px;object-fit:cover;border-radius:5px}.admin-list .item-info{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;font-size:12px}.admin-list .item-info small{font-size:10px;color:#82736a}.admin-list article>button{padding:8px}.admin-list article>button.delete,.admin-grid button.delete{color:#a14a3e}
+.admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.admin-grid>article{overflow:hidden;padding-bottom:10px}.admin-grid>article>img{width:100%;height:150px;object-fit:cover}.admin-grid>article>b{display:block;padding:10px 12px;font-size:12px}.admin-grid>article>div{display:flex;gap:6px;padding:0 10px}.admin-grid article button{padding:8px}
+.admin-overlay{position:fixed;inset:0;background:#1d110dcc;z-index:100;display:grid;place-items:center;padding:16px}.admin-editor{width:min(530px,100%);max-height:92vh;overflow:auto;background:#fffdfa;border-radius:9px;padding:23px;display:flex;flex-direction:column;gap:13px;box-shadow:0 20px 70px #0004}.admin-editor h2{font:500 23px 'Playfair Display',serif;margin:0 0 5px}.admin-editor label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:600;color:#65554c}.admin-editor input:not([type=checkbox]),.admin-editor textarea,.admin-editor select{width:100%;padding:10px;border:1px solid #e3d9d0;border-radius:4px;background:white;font:12px 'DM Sans';color:#2d211d}.admin-editor .file-upload{border:1px dashed #cbb9aa;padding:12px;border-radius:5px;display:flex;flex-direction:row;align-items:center;gap:9px;cursor:pointer}.admin-editor .file-upload input{max-width:210px;font-size:10px}.editor-preview{width:125px;height:100px;object-fit:cover;border-radius:5px}.admin-editor .visible-check{display:flex;flex-direction:row;align-items:center;gap:8px}.editor-buttons{display:flex;justify-content:flex-end;gap:9px;margin-top:5px}.editor-buttons .primary{background:#482015;color:white}
+@media(max-width:800px){.nirav-admin{grid-template-columns:1fr}.nirav-admin aside{position:static;height:auto;min-height:0;padding:10px;display:flex;flex-direction:row;align-items:center;gap:3px;overflow:auto}.nirav-admin .admin-logo{padding:4px 8px;font-size:22px;min-width:95px}.nirav-admin .admin-logo small{font-size:8px}.nirav-admin aside>p,.nirav-admin .back-store{display:none}.nirav-admin aside>button{width:auto;white-space:nowrap;padding:9px;font-size:10px}.nirav-admin aside>button svg{width:14px}.nirav-admin main{padding:22px 14px}.admin-metrics{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nirav-admin main>header h1{font-size:27px}}
+@media(max-width:480px){.nirav-admin aside>button{gap:4px;padding:8px}.nirav-admin aside>button svg{display:none}.admin-toolbar{align-items:stretch;flex-direction:column}.admin-toolbar .primary{align-self:flex-start}.admin-grid>article>img{height:110px}.admin-list article>img{width:50px;height:50px}.admin-list article>button{padding:6px}.admin-editor{padding:17px}}
