@@ -75,3 +75,28 @@
 .admin-status{display:flex;align-items:center;gap:7px;font-size:11px;color:#806d60}
 .spin{animation:niravspin 1s linear infinite}@keyframes niravspin{to{transform:rotate(360deg)}}
 @media(max-width:640px){.store-drawer{padding:18px}.store-dialog{padding:20px}.store-drawer h2,.store-dialog h2{font-size:22px}}
+
+.account-page{min-height:100vh;background:#fbf7f2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 18px;color:var(--ink)}
+.account-logo{font:600 42px 'Playfair Display',serif;color:var(--brown);display:flex;flex-direction:column;align-items:center;line-height:.85;letter-spacing:-2px}
+.account-logo small{font:italic 12px 'Playfair Display',serif;letter-spacing:0;margin-top:8px}
+.account-page>section{width:min(430px,100%);background:white;border:1px solid var(--line);padding:32px;margin:30px 0 18px;border-radius:7px}
+.account-page h1,.checkout-page h1{font:400 32px 'Playfair Display',serif;margin:0 0 10px;color:var(--brown)}
+.account-page section>p:not(.eyebrow){font-size:12px;color:#77665c;line-height:1.6}
+.account-page form{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.account-page label,.checkout-page label{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:600}
+.account-page input,.checkout-page input,.checkout-page textarea{padding:12px;border:1px solid var(--line);border-radius:4px;font:13px 'DM Sans';background:white;color:var(--ink)}
+.account-switch{border:0;background:transparent;color:var(--brown);text-decoration:underline;font-size:11px;margin-top:18px}
+.checkout-page{min-height:100vh;background:#fffdfa;color:var(--ink);padding:28px max(5%,calc((100% - 1100px)/2))}
+.checkout-page>header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:32px}
+.checkout-page>header>a:last-child{font-size:12px;color:var(--brown)}
+.checkout-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:start}
+.checkout-layout form,.checkout-layout aside,.checkout-empty{background:#fff;border:1px solid var(--line);border-radius:7px;padding:25px}
+.checkout-layout form{display:flex;flex-direction:column;gap:15px}
+.checkout-layout h2{font:400 23px 'Playfair Display',serif;margin:0 0 8px}
+.checkout-page textarea{min-height:90px;resize:vertical}
+.checkout-note{font-size:11px;color:#806d60;line-height:1.6;background:#f8f2ec;padding:12px;border-radius:4px}
+.checkout-layout aside{position:sticky;top:20px}
+.checkout-line,.checkout-total{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.checkout-total{border:0;padding-top:20px;font-size:14px}
+.checkout-empty{max-width:500px;margin:40px auto;text-align:center}
+@media(max-width:700px){.checkout-layout{grid-template-columns:1fr;gap:18px}.checkout-layout aside{position:static}.account-page>section{padding:23px}}
