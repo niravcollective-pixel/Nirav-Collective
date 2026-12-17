@@ -20,6 +20,7 @@ create table if not exists public.products (
   price numeric(10,2) not null check (price >= 0),
   compare_at_price numeric(10,2) check (compare_at_price is null or compare_at_price >= price),
   image_url text not null default '',
+  images text[] not null default '{}',
   description text not null default '',
   is_active boolean not null default true,
   is_featured boolean not null default false,
@@ -39,6 +40,8 @@ create table if not exists public.homepage_sections (
   sort_order integer not null default 0,
   updated_at timestamptz not null default now()
 );
+
+alter table public.products add column if not exists images text[] not null default '{}';
 
 alter table public.categories enable row level security;
 alter table public.products enable row level security;
