@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import BrandLogo from "./brand-logo";
 import { Search, UserRound, Heart, ShoppingBag, Menu, ChevronDown, ArrowRight, Gem, Droplet, Leaf, Truck, Instagram, Mail, MessageCircle, X, Star } from "lucide-react";
 
 const categories = [
@@ -36,7 +37,7 @@ export default function Home() {
 
       <header className="site-header">
         <button className="mobile-menu icon-button" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-        <a className="brand" href="#"><span>NIRAV</span><small>Wear your worth</small></a>
+        <a className="brand" href="#" aria-label="NIRAV home"><BrandLogo /></a>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           <a className="active" href="#">Home</a>
           <a href="#shop">Shop <ChevronDown size={13} /></a>
@@ -109,7 +110,7 @@ export default function Home() {
       </section>
 
       <footer id="contact">
-        <div className="footer-brand"><a className="brand" href="#"><span>NIRAV</span><small>Wear your worth</small></a><p>Fashion jewellery that blends modern style with everyday comfort.</p><a href="https://www.instagram.com/studio_nirav/" target="_blank" rel="noreferrer"><Instagram size={17} /> @studio_nirav</a></div>
+        <div className="footer-brand"><a className="brand" href="#" aria-label="NIRAV home"><BrandLogo footer /></a><p>Fashion jewellery that blends modern style with everyday comfort.</p><a href="https://www.instagram.com/studio_nirav/" target="_blank" rel="noreferrer"><Instagram size={17} /> @studio_nirav</a></div>
         <div className="footer-col"><h3>Shop</h3><a href="#products">All Products</a><a href="#shop">Rings</a><a href="#shop">Necklaces</a><a href="#shop">Earrings</a><a href="#shop">Bracelets</a><a href="#shop">Watches</a></div>
         <div className="footer-col"><h3>Collections</h3><a href="#collections">New Arrivals</a><a href="#products">Best Sellers</a><a href="#products">Everyday Wear</a><a href="#products">Party Wear</a><a href="#products">Gift Collection</a></div>
         <div className="footer-col"><h3>Help</h3><a href="#contact">FAQs</a><a href="#contact">Shipping &amp; Delivery</a><a href="#contact">Returns &amp; Refunds</a><a href="#contact">Track Your Order</a></div>
