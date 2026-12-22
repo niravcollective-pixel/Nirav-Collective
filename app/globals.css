@@ -166,3 +166,24 @@
 @media(max-width:900px){.hero-slideshow{height:420px;min-height:420px}.hero-slideshow .hero-copy{padding-left:7%;width:62%}.hero-slide-shade{background:linear-gradient(90deg,#f4e9df 0%,rgba(244,233,223,.94) 36%,rgba(244,233,223,.45) 68%,rgba(244,233,223,.05) 100%)}.hero-prev{left:10px}.hero-next{right:10px}}
 @media(max-width:640px){.hero-slideshow{height:480px;min-height:480px;align-items:stretch}.hero-slide-photo{object-position:62% center}.hero-slide-shade{background:linear-gradient(90deg,rgba(247,238,229,.97) 0%,rgba(247,238,229,.88) 45%,rgba(247,238,229,.36) 100%),linear-gradient(0deg,rgba(247,238,229,.15),transparent 45%)}.hero-slideshow .hero-copy{position:absolute;left:0;top:0;width:86%;padding:66px 0 0 7%;transform:none}.hero-slideshow .hero-copy .eyebrow{font-size:8px;letter-spacing:1.1px;max-width:230px;line-height:1.6}.hero-slideshow .hero-copy h1{font-size:clamp(32px,9vw,43px);line-height:1.1;max-width:310px}.hero-slideshow .hero-sub{font-size:11px;max-width:235px;line-height:1.6}.hero-arrow{width:32px;height:32px;top:auto;bottom:16px;transform:none}.hero-arrow svg{width:17px;height:17px}.hero-prev{left:15px}.hero-next{right:15px}.hero-slideshow .hero-dots{bottom:28px;left:50%;gap:7px}.hero-slideshow .hero-dots button{width:7px;height:7px}.hero-slideshow .hero-dots button.active{width:19px}.header-actions{gap:7px}.site-header{grid-template-columns:34px minmax(90px,1fr) auto}.brand-image{max-width:118px}.icon-button b{right:-4px}}
 @media(prefers-reduced-motion:reduce){.hero-slide,.hero-slide-photo,.hero-arrow{transition:none!important}}
+
+
+/* Premium image-led NIRAV category cards */
+.categories-section{padding:76px 5% 82px;text-align:center;background:radial-gradient(ellipse at 50% 52%,#fffaf4 0%,#fffdfa 66%,#f8f0e8 100%);position:relative;overflow:hidden}
+.categories-section:before,.categories-section:after{content:"";position:absolute;width:300px;height:130px;border-radius:50%;filter:blur(35px);background:rgba(226,190,143,.13);pointer-events:none}
+.categories-section:before{left:-140px;top:35%}.categories-section:after{right:-140px;bottom:8%}
+.category-kicker{position:relative;z-index:1;font-size:12px;letter-spacing:3.5px;color:#8b4a25;margin:0 0 12px;font-weight:500}
+.category-main-title{position:relative;z-index:1;font:400 clamp(34px,4vw,52px) 'Playfair Display',serif;letter-spacing:-1.2px;color:#482015;margin:0 0 10px;text-transform:none}
+.category-description{position:relative;z-index:1;margin:0 0 42px;color:#65534a;font-size:15px}
+.category-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;max-width:1320px;margin:0 auto}
+.category-tile{display:flex;flex-direction:column;min-width:0;height:auto;padding:0;overflow:hidden;text-align:left;background:#fffaf4;border:1px solid #ead8c5;border-radius:15px;color:var(--brown);box-shadow:0 5px 14px rgba(72,32,21,.08);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;letter-spacing:0;text-transform:none}
+.category-tile:hover{transform:translateY(-5px);border-color:#c79a69;box-shadow:0 12px 25px rgba(72,32,21,.14);background:#fffaf4}
+.category-image-wrap{display:block;width:100%;aspect-ratio:1/1.08;overflow:hidden;background:#eee2d6}
+.category-image-wrap img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.category-tile:hover .category-image-wrap img{transform:scale(1.055)}
+.category-tile-label{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:15px 12px;font-size:clamp(12px,1.05vw,15px);font-weight:600;color:#482015}
+.category-tile-label svg{flex:0 0 auto;stroke-width:1.8}
+.category-all-button{position:relative;z-index:1;margin:34px auto 0;min-width:220px;justify-content:center}
+@media(max-width:1050px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;gap:16px}.category-tile-label{font-size:14px}}
+@media(max-width:640px){.categories-section{padding:48px 5% 55px}.category-kicker{font-size:9px;letter-spacing:2.2px;margin-bottom:10px}.category-main-title{font-size:34px;margin-bottom:8px}.category-description{font-size:12px;line-height:1.6;margin:0 auto 25px;max-width:280px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.category-tile{border-radius:11px}.category-image-wrap{aspect-ratio:1/0.82}.category-tile-label{font-size:12px;padding:11px 9px}.category-tile-label svg{width:15px;height:15px}.category-all-button{margin-top:25px;min-width:190px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.category-tile,.category-image-wrap img{transition:none!important}}
