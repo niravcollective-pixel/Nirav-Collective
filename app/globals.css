@@ -207,3 +207,24 @@
 
 /* Two-column product editor inspired by the supplied NIRAV reference */
 .editor-heading{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:0 0 15px;border-bottom:1px solid #eee5de}.editor-heading>span{width:44px;height:44px;border-radius:9px;background:#f3e7d7;color:#482015;display:grid;place-items:center;flex:none}.editor-heading>div{flex:1}.editor-heading h2{font:500 27px "Playfair Display",serif;color:#351b14;margin:0 0 3px}.editor-heading p{font-size:11px;color:#806d60;margin:0}.editor-heading>button{align-self:flex-start;border:0;background:transparent;color:#351b14;font-size:28px;line-height:1;padding:0 3px}.admin-editor:has(.editor-product-layout){width:min(1240px,calc(100vw - 44px));max-height:94vh;padding:27px 30px 22px;gap:10px}.editor-product-layout{display:grid;grid-template-columns:minmax(290px,.78fr) minmax(0,1.22fr);gap:24px;align-items:start}.editor-product-fields{min-width:0}.editor-product-fields>label{margin:0 0 13px!important}.editor-product-gallery{min-width:0}.editor-product-gallery .product-media-editor{margin:0}.editor-product-gallery .live-preview-stage{height:clamp(180px,22vw,300px);grid-template-columns:38px minmax(0,1fr) 38px}.editor-product-gallery .product-live-preview{padding-right:86px;position:relative}.editor-product-gallery .live-preview-thumbnails{position:absolute;right:15px;top:48px;bottom:14px;display:flex;flex-direction:column;max-height:none;overflow-y:auto;overflow-x:hidden}.editor-product-gallery .live-preview-thumbnails button{flex:0 0 62px;width:62px;height:62px}@media(max-width:850px){.admin-editor:has(.editor-product-layout){width:min(720px,calc(100vw - 24px));padding:20px 18px}.editor-product-layout{grid-template-columns:1fr;gap:10px}.editor-product-gallery .product-live-preview{padding-right:14px}.editor-product-gallery .live-preview-thumbnails{position:static;flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden}.editor-product-gallery .live-preview-stage{height:220px}}
+
+
+/* Six editable homepage banner slots */
+.homepage-slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.homepage-slot-card{display:grid;grid-template-columns:148px minmax(0,1fr);gap:16px;align-items:stretch;padding:14px;border:1px solid #e8e1da;border-radius:14px;background:#fff}
+.homepage-slot-card.empty{background:#fcfaf7;border-style:dashed}
+.homepage-slot-image{min-height:150px;border-radius:10px;overflow:hidden;background:#f3eee8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#987c68}
+.homepage-slot-image img{width:100%;height:100%;min-height:150px;object-fit:cover}
+.homepage-slot-image svg{width:28px;height:28px}
+.homepage-slot-image span{font-size:12px}
+.homepage-slot-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.homepage-slot-info>small{font-size:10px;letter-spacing:.13em;color:#9a806c;font-weight:700}
+.homepage-slot-info>b{font-family:Georgia,serif;font-size:18px;color:#321b13}
+.homepage-slot-info>p{font-size:13px;color:#82766e;margin:0}
+.slot-status{font-size:11px;color:#806b5b}
+.homepage-slot-actions{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.homepage-slot-actions button{display:inline-flex;align-items:center;gap:6px;border:1px solid #e4d9cf;border-radius:8px;padding:8px 11px;background:#fff;color:#45251a;font-size:12px;cursor:pointer}
+.homepage-slot-actions button.primary{background:#45251a;color:#fff;border-color:#45251a}
+.homepage-slot-actions button.delete{color:#a33d32}
+@media(max-width:900px){.homepage-slot-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.homepage-slot-card{grid-template-columns:105px minmax(0,1fr);gap:11px;padding:10px}.homepage-slot-image,.homepage-slot-image img{min-height:130px}.homepage-slot-info>b{font-size:15px}.homepage-slot-info>p{font-size:12px}}
