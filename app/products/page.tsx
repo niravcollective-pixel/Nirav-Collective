@@ -30,10 +30,10 @@ export default function ProductsPage(){
   <header className="site-header"><button className="mobile-menu icon-button" aria-label="Open menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button><Link className="brand" href="/"><span>NIRAV</span><small>Wear your worth</small></Link><nav className={menuOpen?"nav-links open":"nav-links"}><Link href="/">Home</Link><Link className="active" href="/products">Shop <ChevronDown size={13}/></Link><Link href="/#collections">Collections <ChevronDown size={13}/></Link><Link href="/#about">About Us</Link><Link href="/#contact">Contact</Link></nav><div className="header-actions"><Link className="icon-button" aria-label="Search products" href="#shop-search"><Search/></Link><Link className="icon-button" aria-label="Account" href="/account"><UserRound/></Link><Link className="icon-button" aria-label="Wishlist" href="/account"><Heart/></Link><Link className="icon-button" aria-label="Shopping bag" href="/checkout"><ShoppingBag/></Link></div></header>
   <section className="shop-hero"><div><p className="eyebrow">OUR COLLECTIONS</p><h1>Explore <em>Jewellery</em></h1><p>Discover timeless designs crafted for every occasion.</p><div className="shop-breadcrumb"><Link href="/">Home</Link><ChevronRight size={13}/>Products</div></div><div className="shop-hero-image" role="img" aria-label="Elegant NIRAV necklace"/></section>
   <section className="shop-category-tabs">{categories.map(c=><button key={c} className={category===c?"selected":""} onClick={()=>setCategory(c)}>{c==="All Collections"?"◇":c==="Necklaces"?"♧":c==="Earrings"?"✧":c==="Rings"?"◯":c==="Bracelets"?"♧":"✦"}<span>{c}</span></button>)}</section>
-  <section className="shop-content" id="shop-search"><div className="shop-title"><p className="eyebrow">THE NIRAV EDIT</p><h2>{category==="All Collections"?"All Jewellery":category}</h2><p>Find the piece that feels like you.</p></div><button className="mobile-filter-toggle" onClick={()=>setMobileFilters(!mobileFilters)}><SlidersHorizontal size={16}/> Filter & Sort</button><div className="shop-toolbar"><div className="shop-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search jewellery, styles and more..." aria-label="Search jewellery"/></div><span className="result-count">Showing {filtered.length} of {items.length} products</span><label className="sort-control">Sort by: <select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest First</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="name">Name A–Z</option></select></label><div className="view-toggle"><button className={view==="grid"?"active":""} onClick={()=>setView("grid")} aria-label="Grid view"><Grid2X2 size={17}/></button><button className={view==="list"?"active":""} onClick={()=>setView("list")} aria-label="List view"><List size={17}/></button></div></div><div className="shop-layout"><div className={mobileFilters?"filters-mobile-open":""}><FilterPanel/></div><div className={"shop-products "+(view==="list"?"list-view":"")}>
+  <section className="shop-content" id="shop-search"><div className="shop-title"><p className="eyebrow">THE NIRAV EDIT</p><h2>{category==="All Collections"?"All Jewellery":category}</h2><p>Find the piece that feels like you.</p></div><button className="mobile-filter-toggle" onClick={()=>setMobileFilters(!mobileFilters)}><SlidersHorizontal size={16}/> Filter & Sort</button><div className="shop-toolbar"><div className="shop-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search jewellery, styles and more..." aria-label="Search jewellery"/></div><span className="result-count">Showing {filtered.length} of {items.length} products</span><label className="sort-control">Sort by: <select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest First</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="name">Name A–Z</option></select></label><div className="view-toggle"><button className={view==="grid"?"active":""} onClick={()=>setView("grid")} aria-label="Grid view"><Grid2X2 size={17}/></button><button className={view==="list"?"active":""} onClick={()=>setView("list")} aria-label="List view"><List size={17}/></button></div></div><div className="shop-layout"><div className="desktop-filter-wrap"><FilterPanel/></div><div className={"shop-products "+(view==="list"?"list-view":"")}>
  {filtered.map(p=><article className="shop-product-card" key={p.id}><div className="shop-product-image"><Link href={"/product/"+(p.slug||p.id)}><img src={p.image_url} alt={p.name} loading="lazy"/></Link><button className={wishlist.includes(p.id)?"wish active":"wish"} aria-label="Add to wishlist" onClick={()=>wish(p)}><Heart size={17} fill={wishlist.includes(p.id)?"currentColor":"none"}/></button>{p.is_featured&&<span className="product-tag">New</span>}</div><div className="shop-product-info"><small>{p.category}</small><h3><Link href={"/product/"+(p.slug||p.id)}>{p.name}</Link></h3><strong>{formatINR(p.price)}</strong>{p.compare_at_price&&<del>{formatINR(p.compare_at_price)}</del>}<button className="shop-add-cart" onClick={()=>add(p)}><ShoppingBag size={15}/> Add to Cart</button></div></article>)}
  {filtered.length===0&&<div className="shop-empty"><h3>No jewellery found</h3><p>Try another search or clear your filters.</p><button className="filter-apply" onClick={reset}>Clear Filters</button></div>}
- </div></div>{added&&<p className="shop-feedback">{added} · <Link href="/checkout">View bag</Link></p>}</section>
+ </div></div>{mobileFilters&&<div className="mobile-filter-overlay" role="presentation" onClick={()=>setMobileFilters(false)}><section className="mobile-filter-drawer" role="dialog" aria-modal="true" aria-label="Filter products" onClick={e=>e.stopPropagation()}><header><div><span className="drawer-kicker">REFINE YOUR SEARCH</span><h2>Filters</h2></div><button className="drawer-close" aria-label="Close filters" onClick={()=>setMobileFilters(false)}><X size={19}/></button></header><FilterPanel/></section></div>}{added&&<p className="shop-feedback">{added} · <Link href="/checkout">View bag</Link></p>}</section>
   <footer className="shop-footer"><span>© NIRAV · Wear your worth</span><Link href="/">Back to Home</Link><a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={15}/> Instagram</a></footer>
   <style jsx>{`
    .shop-page{background:#fffdfa;color:#321b15;min-height:100vh}.shop-page .site-header{height:78px}.shop-page .brand span{font-family:'Playfair Display',Georgia,serif;font-size:39px;font-weight:600;letter-spacing:-3px;line-height:.85}.shop-page .brand small{font-family:'Playfair Display',Georgia,serif;font-size:12px;font-style:italic;margin-top:7px}
@@ -154,7 +154,49 @@ export default function ProductsPage(){
      .shop-products.list-view .shop-product-info h3{min-height:0}
      .shop-footer{padding:16px 14px;gap:9px;font-size:9px}
    }
-   @media(prefers-reduced-motion:reduce){.shop-product-card,.shop-product-image img{transition:none!important}}
+   /* Refined filter controls: desktop sidebar + mobile bottom-sheet */
+   .desktop-filter-wrap{min-width:0}
+   .shop-filters{border:1px solid #e8ddd3;background:#fffdfb;box-shadow:0 5px 18px rgba(53,29,20,.035)}
+   .filter-heading{font-size:13px;letter-spacing:.1px;padding-bottom:12px;border-bottom:1px solid #eee6df}
+   .filter-heading svg{color:#8b6a57}
+   .filter-group{padding:14px 0}
+   .filter-group h3{font-size:11px;font-weight:650;letter-spacing:.25px;color:#49352c;margin-bottom:10px}
+   .price-inputs{gap:7px}
+   .price-inputs label{flex:1;gap:5px;padding:8px 7px;border:1px solid #e7ddd5;border-radius:6px;background:#fff;color:#8b6a57;font-size:10px}
+   .price-inputs input{width:100%;min-width:0;font-size:11px;color:#38231b;background:transparent}
+   .price-range{height:4px;cursor:pointer}
+   .filter-check{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin:9px 0;font-size:11px;line-height:1.35;cursor:pointer}
+   .filter-check input{flex:0 0 14px;width:14px;height:14px;margin:0;accent-color:#482015}
+   .filter-apply{height:37px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.2px;cursor:pointer}
+   .filter-clear{font-size:10px;cursor:pointer}
+   .mobile-filter-toggle{font-weight:600;letter-spacing:.1px;cursor:pointer}
+   .mobile-filter-overlay{display:none}
+   @media(min-width:641px){
+     .shop-layout{align-items:start}
+     .shop-filters{position:sticky;top:18px}
+   }
+   @media(max-width:640px){
+     .desktop-filter-wrap{display:none!important}
+     .mobile-filter-toggle{height:40px;margin:0 0 12px;border-radius:7px;background:#482015;color:#fff;border-color:#482015}
+     .mobile-filter-toggle:hover{background:#633324}
+     .mobile-filter-overlay{display:flex;position:fixed;inset:0;z-index:300;background:rgba(27,17,13,.48);align-items:flex-end;justify-content:center;padding:0}
+     .mobile-filter-drawer{width:100%;max-height:min(84dvh,720px);overflow:auto;overscroll-behavior:contain;background:#fffdfa;border-radius:18px 18px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(25,15,10,.18);animation:filter-sheet-in .22s ease-out}
+     .mobile-filter-drawer>header{display:flex;align-items:center;justify-content:space-between;padding:0 0 15px;margin-bottom:4px;border-bottom:1px solid #eee5dc}
+     .mobile-filter-drawer .drawer-kicker{display:block;color:#987b68;font-size:8px;font-weight:600;letter-spacing:1.5px;margin-bottom:4px}
+     .mobile-filter-drawer>header h2{font:400 25px 'Playfair Display',Georgia,serif;color:#482015;margin:0}
+     .drawer-close{width:34px;height:34px;display:grid;place-items:center;border:1px solid #e8ddd3;border-radius:50%;background:#fff;color:#482015}
+     .mobile-filter-drawer .shop-filters{border:0;box-shadow:none;background:transparent;padding:10px 0 0}
+     .mobile-filter-drawer .filter-heading{display:none}
+     .mobile-filter-drawer .filter-group{padding:13px 0;border-top:1px solid #eee6df}
+     .mobile-filter-drawer .filter-group h3{font-size:11px;margin-bottom:9px}
+     .mobile-filter-drawer .filter-check{font-size:11px;margin:10px 0}
+     .mobile-filter-drawer .price-inputs label{min-height:36px}
+     .mobile-filter-drawer .price-inputs input{font-size:12px}
+     .mobile-filter-drawer .filter-apply{height:42px;font-size:12px}
+     .mobile-filter-drawer .filter-clear{font-size:11px;margin-top:13px}
+   }
+   @keyframes filter-sheet-in{from{transform:translateY(28px);opacity:.7}to{transform:translateY(0);opacity:1}}
+   @media(prefers-reduced-motion:reduce){.shop-product-card,.shop-product-image img,.mobile-filter-drawer{transition:none!important;animation:none!important}}
 
   `}</style>
  </main>
