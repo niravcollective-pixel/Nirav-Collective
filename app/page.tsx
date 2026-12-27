@@ -69,7 +69,7 @@ export default function Home(){
     {customerReviews.map(review=><article className="customer-review-card" key={review.id}>
      {review.product_image_url?<img className="customer-review-product-photo" src={review.product_image_url} alt={review.product_name||"Customer jewellery"}/>:<div className="customer-review-product-placeholder"><Gem size={30}/></div>}
      <div className="customer-review-content">
-      <div className="customer-review-person">{review.customer_photo_url?<img src={review.customer_photo_url} alt={review.customer_name}/>:<span className="customer-review-avatar-fallback">{review.customer_name.split(/\\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase()}</span>}
+      <div className="customer-review-person">{review.customer_photo_url?<img src={review.customer_photo_url} alt={review.customer_name}/>:<span className="customer-review-avatar-fallback">{review.customer_name.split(/\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase()}</span>}
        <div><b>{review.customer_name}</b>{review.is_verified&&<small className="review-verified">Verified buyer</small>}<div className="customer-review-stars" aria-label={review.rating+" out of 5 stars"}>{Array.from({length:5},(_,i)=><Star key={i} size={14} fill={i<review.rating?"currentColor":"none"}/>)}</div></div>
       </div>
       <p className="customer-review-quote"><Quote size={15}/>{review.review_text}</p>
