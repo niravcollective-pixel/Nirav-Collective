@@ -15,7 +15,7 @@ const tabs:[Tab,string,any][]=[["overview","Overview",Eye],["products","Products
 export default function AdminPage(){
  const [supabase,setSupabase]=useState<any>(null),[session,setSession]=useState<any>(null),[authorized,setAuthorized]=useState(false),[checking,setChecking]=useState(true);
  const [tab,setTab]=useState<Tab>("overview"),[products,setProducts]=useState<Product[]>([]),[categories,setCategories]=useState<Category[]>([]),[sections,setSections]=useState<Section[]>([]),[reviews,setReviews]=useState<Review[]>([]);
- const [edit,setEdit]=useState<any>(null),[kind,setKind]=useState<"product"|"category"|"section">("product"),[imageFiles,setImageFiles]=useState<(File|null)[]>([null,null,null,null]),[imagePreviewUrls,setImagePreviewUrls]=useState<string[]>(["","","",""]),[busy,setBusy]=useState(false),[msg,setMsg]=useState(""),[error,setError]=useState("");
+ const [edit,setEdit]=useState<any>(null),[kind,setKind]=useState<"product"|"category"|"section"|"review">("product"),[imageFiles,setImageFiles]=useState<(File|null)[]>([null,null,null,null]),[imagePreviewUrls,setImagePreviewUrls]=useState<string[]>(["","","",""]),[busy,setBusy]=useState(false),[msg,setMsg]=useState(""),[error,setError]=useState("");
  const load=async()=>{if(!supabase)return;setBusy(true);setError("");const [p,c,s,r]=await Promise.all([supabase.from("products").select("*").order("sort_order"),supabase.from("categories").select("*").order("sort_order"),supabase.from("homepage_sections").select("*").order("sort_order"),supabase.from("customer_reviews").select("*").order("sort_order")]);if(p.error||c.error||s.error||r.error)setError((p.error||c.error||s.error||r.error)?.message||"Could not load store data.");setProducts((p.data||[]) as Product[]);setCategories((c.data||[]) as Category[]);setSections((s.data||[]) as Section[]);setReviews((r.data||[]) as Review[]);setBusy(false)};
  useEffect(()=>{try{const client=createClient();setSupabase(client);(async()=>{const {data:{session}}=await client.auth.getSession();setSession(session);if(session){const {data:{user}}=await client.auth.getUser();setAuthorized(user?.app_metadata?.role==="admin");}setChecking(false)})();const {data:{subscription}}=client.auth.onAuthStateChange((_event,s)=>{setSession(s);setAuthorized(s?.user?.app_metadata?.role==="admin");});return()=>subscription.unsubscribe()}catch(e:any){setError(e.message||"Supabase environment variables are missing.");setChecking(false)}},[]);
  useEffect(()=>{if(authorized&&supabase)load()},[authorized,supabase]);
@@ -71,7 +71,7 @@ export default function AdminPage(){
   </div>
   <p className="product-gallery-note">JPG, PNG or WEBP · Maximum 5 MB per image · A cover image is required.</p>
  </section>
- </>:kind==="category"?<><label>Category name<input required value={edit.name} onChange={e=>setEdit({...edit,name:e.target.value,slug:slugify(e.target.value)})}/></label></>:{kind==="review"?<>
+ </>:kind==="category"?<><label>Category name<input required value={edit.name} onChange={e=>setEdit({...edit,name:e.target.value,slug:slugify(e.target.value)})}/></label></>:kind==="review"?<>
  <div className="review-editor-intro"><span>CUSTOMER STORY</span><h3>{edit.id?"Edit customer review":"Add customer review"}</h3><p>Use feedback shared by the customer. Only mark a buyer as verified when you have confirmed the purchase.</p></div>
  <div className="review-editor-fields">
   <label>Customer name<input required value={edit.customer_name} onChange={e=>setEdit({...edit,customer_name:e.target.value})} placeholder="Customer name"/></label>
