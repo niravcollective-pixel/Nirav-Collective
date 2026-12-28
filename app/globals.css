@@ -739,3 +739,167 @@
  .review-upload-preview.avatar{width:88px;height:88px}
  .admin-empty-reviews{min-height:220px;padding:26px 18px}
 }
+
+
+/* NIRAV admin dashboard and customer WhatsApp follow-up */
+.admin-dashboard-intro{
+ display:flex;align-items:center;justify-content:space-between;gap:18px;margin:6px 0 22px
+}
+.admin-dashboard-intro p{margin:0 0 6px;color:#a18670;font-size:9px;font-weight:750;letter-spacing:1.8px}
+.admin-dashboard-intro h2{margin:0;color:#3e2118;font:500 27px Georgia,serif}
+.admin-dashboard-intro span{display:block;margin-top:6px;color:#80736a;font-size:12px}
+.admin-whatsapp-main{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:10px 15px;
+ border:1px solid #482318;border-radius:7px;background:#482318;color:#fff8ef;
+ font:650 11px 'DM Sans',sans-serif;cursor:pointer;transition:background .18s,transform .18s
+}
+.admin-whatsapp-main:hover{background:#613523;transform:translateY(-1px)}
+.admin-dashboard-metrics{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px
+}
+.admin-dashboard-metrics article{
+ min-width:0;padding:18px 19px;border:1px solid #e9dfd6;border-radius:10px;background:#fff;
+ box-shadow:0 4px 14px rgba(48,27,17,.035)
+}
+.admin-dashboard-metrics article>span{display:block;color:#85766a;font-size:11px}
+.admin-dashboard-metrics article>strong{display:block;margin:10px 0 8px;color:#3e2017;font:500 32px Georgia,serif}
+.admin-dashboard-metrics article>small{display:flex;align-items:center;gap:5px;color:#9a897b;font-size:9px;line-height:1.4}
+.admin-dashboard-metrics article.pending{border-color:#e8d2b2;background:linear-gradient(145deg,#fffaf2,#fff)}
+.admin-dashboard-metrics article.pending>strong{color:#9a5c20}
+.admin-dashboard-panel{
+ padding:20px;border:1px solid #e9dfd6;border-radius:11px;background:#fff;
+ box-shadow:0 4px 14px rgba(48,27,17,.035)
+}
+.admin-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.admin-panel-heading h2{margin:0;color:#43251b;font:500 21px Georgia,serif}
+.admin-panel-heading p{margin:5px 0 0;color:#88796d;font-size:10px}
+.admin-panel-heading button,.admin-followup-customer-head>button,.admin-followup-actions>button:not(.admin-whatsapp-main){
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 11px;
+ border:1px solid #e7dbd0;border-radius:6px;background:#fffaf5;color:#5a392b;font-size:10px;font-weight:650;cursor:pointer
+}
+.admin-recent-orders article{
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:15px;
+ padding:12px 2px;border-top:1px solid #f0e8e0
+}
+.admin-recent-orders article>div{min-width:0}
+.admin-recent-orders article b{display:block;color:#4a2a1e;font-size:11px}
+.admin-recent-orders article small{display:block;margin-top:4px;color:#8a7a6e;font-size:9px}
+.admin-recent-orders article>strong{color:#4b2a1e;font-size:11px}
+.order-status-pill{
+ display:inline-flex;padding:5px 8px;border-radius:20px;background:#f6efe7;color:#7e5a3c;
+ font-size:9px;font-weight:700;text-transform:capitalize
+}
+.order-status-pill.delivered{background:#edf6ef;color:#3e7950}
+.order-status-pill.cancelled,.order-status-pill.refunded{background:#faeeee;color:#9e4d4d}
+.admin-no-orders{
+ display:flex;flex-direction:column;align-items:center;gap:8px;padding:35px 15px;color:#9a826d;text-align:center
+}
+.admin-no-orders b{color:#4b2b1e;font:500 18px Georgia,serif}
+.admin-no-orders p{max-width:420px;margin:0;color:#8d8075;font-size:10px;line-height:1.5}
+.admin-customer-workspace{
+ display:grid;grid-template-columns:minmax(240px,.78fr) minmax(0,1.45fr);align-items:start;gap:16px
+}
+.admin-customer-list,.admin-customer-followup{
+ min-width:0;overflow:hidden;border:1px solid #e8ded5;border-radius:10px;background:#fff;
+ box-shadow:0 4px 14px rgba(48,27,17,.035)
+}
+.admin-customer-list-head{padding:16px;border-bottom:1px solid #eee5dd}
+.admin-customer-list-head h2{margin:0 0 12px;color:#43251b;font:500 20px Georgia,serif}
+.admin-customer-list-head h2 span{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:5px;border-radius:20px;background:#f2e6da;color:#704a34;font:700 10px 'DM Sans',sans-serif}
+.admin-customer-list-head input{
+ width:100%;height:37px;padding:8px 10px;border:1px solid #e5d9cf;border-radius:6px;
+ color:#3a2a21;font:11px 'DM Sans',sans-serif;outline:none
+}
+.admin-customer-list-head input:focus,.admin-followup-fields input:focus,.admin-followup-fields select:focus,.admin-followup-fields textarea:focus{
+ border-color:#a9876b;box-shadow:0 0 0 2px rgba(169,135,107,.12);outline:none
+}
+.admin-customer-row{
+ display:flex;align-items:center;gap:10px;width:100%;min-height:70px;padding:11px 13px;
+ border:0;border-bottom:1px solid #f0e9e2;background:#fff;text-align:left;cursor:pointer
+}
+.admin-customer-row:hover,.admin-customer-row.active{background:#faf3eb}
+.admin-customer-row.active{box-shadow:inset 3px 0 #583020}
+.admin-customer-avatar{
+ display:grid;place-items:center;flex:0 0 37px;width:37px;height:37px;border-radius:50%;
+ background:#eee0d1;color:#5b3928;font-size:10px;font-weight:750
+}
+.admin-customer-row-copy{display:block;min-width:0;flex:1}
+.admin-customer-row-copy b{display:block;overflow:hidden;color:#44271c;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.admin-customer-row-copy small{display:flex;align-items:center;gap:4px;margin-top:4px;color:#8e8075;font-size:9px}
+.admin-customer-row-arrow{color:#a78a72;font-size:20px}
+.admin-customer-empty{
+ display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 18px;color:#9a816b;text-align:center
+}
+.admin-customer-empty b{color:#4a2b20;font:500 17px Georgia,serif}
+.admin-customer-empty span{max-width:240px;color:#8f8175;font-size:10px;line-height:1.5}
+.admin-customer-empty.large{min-height:360px;justify-content:center}
+.admin-customer-empty.large button{
+ display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:8px 12px;
+ border:1px solid #e4d5c7;border-radius:6px;background:#fffaf5;color:#5a3829;font-size:10px;cursor:pointer
+}
+.admin-customer-followup{padding:18px}
+.admin-followup-customer-head{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #eee5dd
+}
+.admin-followup-customer-head>div{min-width:0}
+.admin-followup-customer-head small{color:#9b8067;font-size:8px;font-weight:750;letter-spacing:1.5px}
+.admin-followup-customer-head h2{margin:5px 0 4px;color:#432419;font:500 22px Georgia,serif}
+.admin-followup-customer-head p{display:flex;align-items:center;gap:5px;margin:0;color:#88796d;font-size:10px;overflow-wrap:anywhere}
+.admin-followup-fields{display:flex;flex-direction:column;gap:12px;padding-top:15px}
+.admin-followup-fields>label{display:flex;flex-direction:column;gap:6px;color:#604a3b;font-size:10px;font-weight:700}
+.admin-followup-fields input,.admin-followup-fields select,.admin-followup-fields textarea{
+ box-sizing:border-box;width:100%;min-height:37px;padding:9px 10px;border:1px solid #e7ddd4;border-radius:6px;
+ background:#fff;color:#3b2a21;font:11px 'DM Sans',sans-serif
+}
+.admin-followup-fields textarea{min-height:145px;resize:vertical;line-height:1.6}
+.admin-order-summary{
+ display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:7px;background:#faf5ef
+}
+.admin-order-summary span{color:#907d6f;font-size:9px}
+.admin-order-summary b{margin-left:4px;color:#583828;text-transform:capitalize}
+.admin-order-edit-fields{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:13px;
+ border:1px solid #eaded2;border-radius:8px;background:#fcf8f3
+}
+.admin-order-edit-fields label{
+ display:flex;min-width:0;flex-direction:column;gap:6px;color:#695342;font-size:9px;font-weight:700
+}
+.admin-order-edit-fields label svg{vertical-align:middle;display:inline}
+.admin-order-edit-fields input,.admin-order-edit-fields select{
+ box-sizing:border-box;width:100%;min-height:35px;padding:8px;border:1px solid #e4d7cc;border-radius:5px;background:#fff;
+ color:#3d2d25;font:10px 'DM Sans',sans-serif
+}
+.admin-save-order{
+ align-self:end;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:35px;padding:8px 10px;
+ border:1px solid #dbc7b5;border-radius:5px;background:#f5ebe0;color:#583728;font-size:10px;font-weight:700;cursor:pointer
+}
+.admin-followup-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.admin-followup-actions .admin-whatsapp-main{min-height:39px}
+.admin-followup-note{margin:0;color:#97897d;font-size:9px;line-height:1.55}
+@media(max-width:1050px){
+ .admin-dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-customer-workspace{grid-template-columns:minmax(215px,.8fr) minmax(0,1.2fr)}
+}
+@media(max-width:760px){
+ .admin-dashboard-intro{align-items:flex-start;flex-direction:column}
+ .admin-dashboard-intro h2{font-size:23px}
+ .admin-dashboard-metrics{gap:9px}
+ .admin-dashboard-metrics article{padding:14px}
+ .admin-dashboard-metrics article>strong{font-size:27px}
+ .admin-panel-heading{align-items:flex-start;flex-direction:column}
+ .admin-recent-orders article{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .admin-recent-orders article>strong{grid-column:2;grid-row:1}
+ .admin-recent-orders article>.order-status-pill{grid-column:1;grid-row:2;justify-self:start}
+ .admin-customer-workspace{grid-template-columns:1fr;gap:12px}
+ .admin-customer-list{max-height:300px;overflow-y:auto}
+ .admin-customer-followup{padding:14px}
+ .admin-order-edit-fields{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+ .admin-dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-dashboard-metrics article>span{font-size:10px}
+ .admin-dashboard-metrics article>small{font-size:8px}
+ .admin-followup-actions{align-items:stretch;flex-direction:column}
+ .admin-followup-actions>button{width:100%}
+ .admin-followup-customer-head h2{font-size:19px}
+}
