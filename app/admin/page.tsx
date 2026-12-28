@@ -9,7 +9,7 @@ type Category={id:string;name:string;slug:string;image_url:string;is_active:bool
 type Section={id:string;section_key:string;title:string;subtitle:string;category:string;image_url:string;images?:string[];button_text:string;button_url:string;is_active:boolean;sort_order:number};
 type Review={id:string;customer_name:string;customer_photo_url:string;rating:number;review_text:string;product_name:string;product_image_url:string;is_verified:boolean;is_active:boolean;sort_order:number};
 type Customer={id:string;full_name:string;phone:string;phone_normalized:string;email:string;city:string;address:string;created_at:string};
-type Order={id:string;customer_id:string|null;order_number:string;customer_name:string;customer_phone:string;customer_email:string;status:string;payment_status:string;total_amount:number;currency:string;items:any[];payment_receipt_url:string;payment_reference:string;expected_delivery_date:string|null;created_at:string};
+type Order={id:string;customer_id:string|null;order_number:string;customer_name:string;customer_phone:string;customer_email:string;status:string;payment_status:string;payment_method?:string;razorpay_order_id?:string;razorpay_payment_id?:string;total_amount:number;currency:string;items:any[];payment_receipt_url:string;payment_reference:string;expected_delivery_date:string|null;created_at:string};
 type Tab="dashboard"|"customers"|"overview"|"products"|"categories"|"sections"|"reviews";
 const slugify=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const phoneDigits=(s:string)=>s.replace(/[^0-9]/g,"");
@@ -84,13 +84,13 @@ export default function AdminPage(){
      <div className="admin-followup-customer-head"><div><small>CUSTOMER FOLLOW-UP</small><h2>{selectedCustomer.full_name}</h2><p><Phone size={13}/> {selectedCustomer.phone} {selectedCustomer.email?" · "+selectedCustomer.email:""}</p></div><button onClick={()=>open("customer",selectedCustomer)}><Pencil size={14}/> Edit</button></div>
      <div className="admin-followup-fields">
       <label>Related order<select value={selectedOrder?.id||""} onChange={e=>selectOrder(e.target.value)}><option value="">No order selected</option>{customerOrders.map(o=><option key={o.id} value={o.id}>{o.order_number} · ₹{Number(o.total_amount).toLocaleString("en-IN")}</option>)}</select></label>
-      {selectedOrder&&<div className="admin-order-summary"><span>Order status <b>{selectedOrder.status}</b></span><span>Payment <b>{selectedOrder.payment_status}</b></span><span>Placed <b>{new Date(selectedOrder.created_at).toLocaleDateString("en-IN")}</b></span></div>}
+      {selectedOrder&&<div className="admin-order-summary"><span>Order status <b>{selectedOrder.status}</b></span><span>Payment <b>{selectedOrder.payment_status}</b></span><span>Method <b>{selectedOrder.payment_method||"—"}</b></span><span>Placed <b>{new Date(selectedOrder.created_at).toLocaleDateString("en-IN")}</b></span></div>}
       <label>Message type<select value={followupType} onChange={e=>{setFollowupType(e.target.value);setMessageDraft(makeFollowupMessage(e.target.value))}}><option value="greeting">First greeting / welcome</option><option value="festival">Festival greeting</option><option value="order">Order confirmation</option><option value="receipt">Payment receipt</option><option value="delivery">Delivery date update</option><option value="custom">Custom message</option></select></label>
       {selectedOrder&&<div className="admin-order-edit-fields">
        <label>Order status<select value={orderStatus} onChange={e=>setOrderStatus(e.target.value)}>{["pending","confirmed","processing","shipped","delivered","cancelled","refunded"].map(x=><option key={x} value={x}>{x[0].toUpperCase()+x.slice(1)}</option>)}</select></label>
        <label>Payment status<select value={paymentStatus} onChange={e=>setPaymentStatus(e.target.value)}>{["pending","paid","failed","refunded"].map(x=><option key={x} value={x}>{x[0].toUpperCase()+x.slice(1)}</option>)}</select></label>
        <label><ReceiptText size={13}/> Payment receipt URL<input value={receiptUrl} onChange={e=>setReceiptUrl(e.target.value)} placeholder="Paste a receipt link"/></label>
-       <label>Payment reference<input value={paymentReference} onChange={e=>setPaymentReference(e.target.value)} placeholder="UPI / transaction reference"/></label>
+       <label>Payment reference<input value={paymentReference} onChange={e=>setPaymentReference(e.target.value)} placeholder="UPI / transaction reference"/>{selectedOrder.razorpay_payment_id&&<small className="admin-payment-id">Razorpay payment ID: {selectedOrder.razorpay_payment_id}</small> }</label>
        <label><CalendarDays size={13}/> Expected delivery date<input type="date" value={deliveryDate} onChange={e=>setDeliveryDate(e.target.value)}/></label>
        <button type="button" className="admin-save-order" disabled={busy} onClick={saveOrderFollowup}><Save size={14}/> Save order details</button>
       </div>}
