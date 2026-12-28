@@ -903,3 +903,75 @@
  .admin-followup-actions>button{width:100%}
  .admin-followup-customer-head h2{font-size:19px}
 }
+
+
+/* NIRAV checkout: two-step details and Razorpay payment */
+.checkout-page-heading{max-width:1100px;margin:0 auto 24px}
+.checkout-page-heading>.eyebrow{margin:0 0 7px;color:#a18a75;font-size:9px;font-weight:750;letter-spacing:2px}
+.checkout-page-heading h1{margin:0 0 21px}
+.checkout-stepper{display:flex;align-items:center;gap:12px;max-width:470px}
+.checkout-stepper>div{display:flex;align-items:center;gap:8px;color:#a29386;font-size:10px}
+.checkout-stepper>div>span{display:grid;place-items:center;width:25px;height:25px;border:1px solid #ded3c9;border-radius:50%;font-size:10px}
+.checkout-stepper>div.active{color:#4b2b1e;font-weight:700}
+.checkout-stepper>div.active>span,.checkout-stepper>div.complete>span{background:#4b2b1e;border-color:#4b2b1e;color:#fff}
+.checkout-stepper>div.complete{color:#6d594b}
+.checkout-stepper>i{height:1px;flex:1;min-width:18px;background:#e7ddd4}
+.checkout-main-card,.checkout-order-card{background:#fff;border:1px solid var(--line);border-radius:7px;padding:25px}
+.checkout-main-card form{display:flex;flex-direction:column;gap:15px}
+.checkout-section-heading{margin-bottom:5px}
+.checkout-section-heading>span{display:block;margin-bottom:7px;color:#ad9278;font-size:9px;font-weight:750;letter-spacing:1.6px}
+.checkout-section-heading h2{margin:0 0 5px;font:400 24px 'Playfair Display',serif;color:var(--brown)}
+.checkout-section-heading p{margin:0;color:#89796d;font-size:11px;line-height:1.5}
+.checkout-payment-option{margin-top:19px;padding:17px;border:1px solid #cbb59f;border-radius:7px;background:#fffcf8}
+.checkout-payment-option-top{display:flex;align-items:center;gap:11px}
+.checkout-payment-radio{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#4b2b1e;color:#fff;font-size:11px}
+.checkout-payment-option-top>div{min-width:0;flex:1}
+.checkout-payment-option-top b,.checkout-payment-trust b{display:block;color:#42291e;font-size:12px}
+.checkout-payment-option-top small,.checkout-payment-trust small{display:block;margin-top:4px;color:#8c7c70;font-size:9px;line-height:1.5}
+.razorpay-wordmark{color:#2c5db7;font-size:14px;font-weight:800;letter-spacing:-.6px}
+.checkout-payment-divider{height:1px;margin:14px 0;background:#eee5dd}
+.checkout-payment-trust{display:flex;align-items:flex-start;gap:10px}
+.checkout-payment-trust>span{display:grid;place-items:center;width:25px;height:25px;border-radius:6px;background:#f1e8df;color:#72533e}
+.checkout-gateway-status{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:12px;border:1px solid #eadbc6;border-radius:6px;background:#fff9ef}
+.checkout-gateway-status.ready{border-color:#d8e7d9;background:#f5fbf5}
+.checkout-gateway-status-dot{width:8px;height:8px;flex:0 0 8px;margin-top:4px;border-radius:50%;background:#c58b3b}
+.checkout-gateway-status.ready .checkout-gateway-status-dot{background:#4e9560}
+.checkout-gateway-status b{display:block;color:#57402c;font-size:10px}
+.checkout-gateway-status small{display:block;margin-top:4px;color:#8c7b68;font-size:9px;line-height:1.5}
+.checkout-payment-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.checkout-back-button{border:0;background:transparent;color:#806d60;font-size:11px;font-weight:650;cursor:pointer}
+.checkout-pay-button{min-width:220px}
+.checkout-pay-button:disabled{opacity:.55;cursor:not-allowed}
+.checkout-order-card{position:sticky;top:20px}
+.checkout-order-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.checkout-order-card-heading h2{margin:0;font:400 23px 'Playfair Display',serif}
+.checkout-order-card-heading>span{color:#8d7a6c;font-size:10px}
+.checkout-order-secure{display:flex;gap:10px;margin-top:15px;padding:12px;border-radius:5px;background:#f8f3ee}
+.checkout-order-secure>span{color:#8a6a4d;font-size:20px}
+.checkout-order-secure p{margin:0}
+.checkout-order-secure b{display:block;color:#5a3e2b;font-size:10px}
+.checkout-order-secure small{display:block;margin-top:4px;color:#8c7d70;font-size:9px;line-height:1.45}
+.checkout-success{max-width:540px;margin:35px auto;padding:36px 32px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:center}
+.checkout-success-mark{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 18px;border-radius:50%;background:#eef6ef;color:#3e8653;font-size:27px}
+.checkout-success>.eyebrow{margin:0 0 8px;color:#8c9d83;font-size:9px;font-weight:750;letter-spacing:1.7px}
+.checkout-success h2{margin:0 0 11px;color:#4b2b1e;font:400 29px 'Playfair Display',serif}
+.checkout-success>p:not(.eyebrow){color:#7f7065;font-size:11px;line-height:1.65}
+.checkout-success-order{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:15px;margin:20px 0;border:1px solid #eee5dd;border-radius:6px;text-align:left}
+.checkout-success-order span{color:#8c7d70;font-size:10px}
+.checkout-success-order strong{color:#4c3022;font-size:10px;text-align:right}
+.checkout-success-order .paid{color:#3f8250}
+.checkout-success-order .pending{color:#9a6a2c}
+.checkout-success-small{margin-bottom:20px!important}
+.admin-payment-id{display:block;color:#8c7d70;font-size:9px;line-height:1.5}
+@media(max-width:700px){
+ .checkout-page-heading{margin-bottom:17px}
+ .checkout-layout{grid-template-columns:1fr;gap:14px}
+ .checkout-main-card,.checkout-order-card{padding:19px}
+ .checkout-order-card{position:static}
+ .checkout-payment-actions{align-items:stretch;flex-direction:column-reverse}
+ .checkout-pay-button{width:100%;min-width:0}
+ .checkout-back-button{align-self:flex-start;padding:8px 0}
+ .checkout-success{padding:28px 19px;margin:20px auto}
+ .checkout-stepper{gap:7px}
+ .checkout-stepper>div{gap:5px;font-size:9px}
+}
