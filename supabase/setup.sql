@@ -43,6 +43,11 @@ create table if not exists public.homepage_sections (
 
 alter table public.products add column if not exists images text[] not null default '{}';
 
+-- Razorpay checkout references. Payment status is updated only by the server after signature and capture verification.
+alter table public.orders add column if not exists razorpay_order_id text not null default '';
+alter table public.orders add column if not exists razorpay_payment_id text not null default '';
+alter table public.orders add column if not exists payment_method text not null default 'razorpay';
+
 alter table public.categories enable row level security;
 alter table public.products enable row level security;
 alter table public.homepage_sections enable row level security;
