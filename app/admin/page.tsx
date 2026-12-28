@@ -2,20 +2,25 @@
 import { useEffect,useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { ImagePlus,Package,Tags,PanelsTopLeft,Trash2,Pencil,Plus,Save,Eye,UploadCloud,LogOut,Loader2,MessageSquareQuote,Star,UserRound,Gem } from "lucide-react";
+import { ImagePlus,Package,Tags,PanelsTopLeft,Trash2,Pencil,Plus,Save,Eye,UploadCloud,LogOut,Loader2,MessageSquareQuote,Star,UserRound,Gem,Users,ClipboardList,MessageCircle,Send,Phone,CalendarDays,ReceiptText,RefreshCw } from "lucide-react";
 
 type Product={id:string;name:string;slug:string;category:string;price:number;compare_at_price:number|null;image_url:string;images:string[];description:string;is_active:boolean;is_featured:boolean;sort_order:number};
 type Category={id:string;name:string;slug:string;image_url:string;is_active:boolean;sort_order:number};
 type Section={id:string;section_key:string;title:string;subtitle:string;category:string;image_url:string;images?:string[];button_text:string;button_url:string;is_active:boolean;sort_order:number};
 type Review={id:string;customer_name:string;customer_photo_url:string;rating:number;review_text:string;product_name:string;product_image_url:string;is_verified:boolean;is_active:boolean;sort_order:number};
-type Tab="overview"|"products"|"categories"|"sections"|"reviews";
+type Customer={id:string;full_name:string;phone:string;phone_normalized:string;email:string;city:string;address:string;created_at:string};
+type Order={id:string;customer_id:string|null;order_number:string;customer_name:string;customer_phone:string;customer_email:string;status:string;payment_status:string;total_amount:number;currency:string;items:any[];payment_receipt_url:string;payment_reference:string;expected_delivery_date:string|null;created_at:string};
+type Tab="dashboard"|"customers"|"overview"|"products"|"categories"|"sections"|"reviews";
 const slugify=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const tabs:[Tab,string,any][]=[["overview","Overview",Eye],["products","Products",Package],["categories","Categories",Tags],["sections","Homepage sections",PanelsTopLeft],["reviews","Customer reviews",MessageSquareQuote]];
+const phoneDigits=(s:string)=>s.replace(/[^0-9]/g,"");
+const waNumber=(s:string)=>{const d=phoneDigits(s);return d.length===10?"91"+d:d};
+const tabs:[Tab,string,any][]=[["dashboard","Dashboard",ClipboardList],["customers","Manage customers",Users],["overview","Overview",Eye],["products","Products",Package],["categories","Categories",Tags],["sections","Homepage sections",PanelsTopLeft],["reviews","Customer reviews",MessageSquareQuote]];
 
 export default function AdminPage(){
  const [supabase,setSupabase]=useState<any>(null),[session,setSession]=useState<any>(null),[authorized,setAuthorized]=useState(false),[checking,setChecking]=useState(true);
- const [tab,setTab]=useState<Tab>("overview"),[products,setProducts]=useState<Product[]>([]),[categories,setCategories]=useState<Category[]>([]),[sections,setSections]=useState<Section[]>([]),[reviews,setReviews]=useState<Review[]>([]);
- const [edit,setEdit]=useState<any>(null),[kind,setKind]=useState<"product"|"category"|"section"|"review">("product"),[imageFiles,setImageFiles]=useState<(File|null)[]>([null,null,null,null]),[imagePreviewUrls,setImagePreviewUrls]=useState<string[]>(["","","",""]),[busy,setBusy]=useState(false),[msg,setMsg]=useState(""),[error,setError]=useState("");
+ const [tab,setTab]=useState<Tab>("dashboard"),[products,setProducts]=useState<Product[]>([]),[categories,setCategories]=useState<Category[]>([]),[sections,setSections]=useState<Section[]>([]),[reviews,setReviews]=useState<Review[]>([]),[customers,setCustomers]=useState<Customer[]>([]),[orders,setOrders]=useState<Order[]>([]);
+ const [edit,setEdit]=useState<any>(null),[kind,setKind]=useState<"product"|"category"|"section"|"review"|"customer">("product"),[imageFiles,setImageFiles]=useState<(File|null)[]>([null,null,null,null]),[imagePreviewUrls,setImagePreviewUrls]=useState<string[]>(["","","",""]),[busy,setBusy]=useState(false),[msg,setMsg]=useState(""),[error,setError]=useState("");
+ const [selectedCustomerId,setSelectedCustomerId]=useState(""),[selectedOrderId,setSelectedOrderId]=useState(""),[customerSearch,setCustomerSearch]=useState(""),[followupType,setFollowupType]=useState("greeting"),[messageDraft,setMessageDraft]=useState(""),[receiptUrl,setReceiptUrl]=useState(""),[paymentReference,setPaymentReference]=useState(""),[deliveryDate,setDeliveryDate]=useState(""),[orderStatus,setOrderStatus]=useState("pending"),[paymentStatus,setPaymentStatus]=useState("pending");
  const load=async()=>{if(!supabase)return;setBusy(true);setError("");const [p,c,s,r]=await Promise.all([supabase.from("products").select("*").order("sort_order"),supabase.from("categories").select("*").order("sort_order"),supabase.from("homepage_sections").select("*").order("sort_order"),supabase.from("customer_reviews").select("*").order("sort_order")]);if(p.error||c.error||s.error||r.error)setError((p.error||c.error||s.error||r.error)?.message||"Could not load store data.");setProducts((p.data||[]) as Product[]);setCategories((c.data||[]) as Category[]);setSections((s.data||[]) as Section[]);setReviews((r.data||[]) as Review[]);setBusy(false)};
  useEffect(()=>{try{const client=createClient();setSupabase(client);(async()=>{const {data:{session}}=await client.auth.getSession();setSession(session);if(session){const {data:{user}}=await client.auth.getUser();setAuthorized(user?.app_metadata?.role==="admin");}setChecking(false)})();const {data:{subscription}}=client.auth.onAuthStateChange((_event,s)=>{setSession(s);setAuthorized(s?.user?.app_metadata?.role==="admin");});return()=>subscription.unsubscribe()}catch(e:any){setError(e.message||"Supabase environment variables are missing.");setChecking(false)}},[]);
  useEffect(()=>{if(authorized&&supabase)load()},[authorized,supabase]);
