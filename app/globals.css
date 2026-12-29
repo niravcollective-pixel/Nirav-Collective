@@ -994,3 +994,15 @@
 .detail-stock-status{margin:10px 0;color:#3c8053;font-size:11px;font-weight:700}
 .detail-stock-status.sold-out{color:#a05739}
 .detail-stock-message{margin:8px 0;color:#9b593a;font-size:11px}
+
+/* Clearly separated product attributes in the product editor */
+.product-attributes-editor{display:flex;flex-direction:column;gap:14px;padding:17px 18px;border:1px solid #e3d5c8;border-radius:8px;background:#fbf7f2}
+.product-attributes-heading>span{display:block;color:#a2866d;font-size:9px;font-weight:750;letter-spacing:1.6px}
+.product-attributes-heading h3{margin:5px 0 4px;color:#482015;font:500 20px/1.25 'Playfair Display',serif}
+.product-attributes-heading p,.product-attributes-note{margin:0;color:#82746b;font-size:10px;line-height:1.55}
+.product-attributes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.product-attributes-grid label{display:flex;flex-direction:column;gap:6px;min-width:0;color:#58463b;font-size:11px}
+.product-admin-editor .product-attributes-grid select{box-sizing:border-box;width:100%;min-height:42px;padding:10px 12px;border:1px solid #e5d9cf;border-radius:7px;background:#fff;color:#33241d;font:12px 'DM Sans',sans-serif;outline:none}
+.product-admin-editor .product-attributes-grid select:focus{border-color:#9b7157;box-shadow:0 0 0 3px rgba(155,113,87,.12)}
+.product-attributes-note{padding-top:10px;border-top:1px solid #e9ded4}
+@media(max-width:600px){.product-attributes-grid{grid-template-columns:1fr}}
