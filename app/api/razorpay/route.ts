@@ -88,8 +88,9 @@ export async function POST(request:Request){
    const expectedAmount=Math.round(Number(order.total_amount)*100);
    if(payment.order_id!==gatewayOrderId||Number(payment.amount)!==expectedAmount||payment.currency!=="INR")return json({error:"The payment amount or order reference does not match this order."},400);
    if(payment.status!=="captured")return json({error:"Razorpay has not captured this payment yet. Your order is still pending payment confirmation."},409);
-   await updateOrder(order.id,{status:"pending",payment_status:"paid",payment_method:"razorpay",razorpay_payment_id:paymentId,payment_reference:paymentId});
-   return json({order_id:order.id,order_number:order.order_number,total_amount:Number(order.total_amount)});
+   const completion=await supabaseRequest("/rest/v1/rpc/complete_nirav_paid_order",{method:"POST",body:JSON.stringify({p_order_id:order.id,p_payment_id:paymentId})});
+   const finalResult=Array.isArray(completion)?completion[0]:completion;
+   return json({order_id:order.id,order_number:order.order_number,total_amount:Number(order.total_amount),inventory_issue:Boolean(finalResult?.inventory_issue),inventory_message:String(finalResult?.inventory_message||"")});
   }
   return json({error:"Unsupported payment action."},400);
  }catch(error:any){
