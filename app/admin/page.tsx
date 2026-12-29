@@ -22,7 +22,7 @@ const analyseProductAttributes=(name:string,description:string)=>{
  ];
  const occasionRules:[RegExp,string][]=[
   [/\bwedding\b|\bbridal\b|\bbride\b|\bengagement\b/,"Wedding"],
-  [/\bparty\b|\bevening\b|\bcocktail\b|\bstatement\b/,"Party"],
+  [/\bparty\b|\bevening\b|\bcocktail\b/,"Party"],
   [/\bfestive\b|\bfestival\b|\bcelebration\b/,"Festive"],
   [/\boffice\b|\bworkwear\b|\bprofessional\b/,"Office"],
   [/\bcasual\b|\bweekend\b|\btravel\b/,"Casual"],
