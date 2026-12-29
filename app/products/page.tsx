@@ -20,17 +20,17 @@ const inferProductAttributes=(product:Product)=>{
  const text=((product.name||"")+" "+(product.description||"")).toLowerCase();
  const materialRules:[RegExp,string][]=[
   [/stainless steel|316l|surgical steel/,"Stainless Steel"],
-  [/sterling silver|\\bsilver\\b|\\b925\\b/,"Silver"],
-  [/gold[- ]?plated|gold[- ]?tone|\\b18k\\b|\\b14k\\b|\\b22k\\b|\\b24k\\b/,"Gold Plated"],
-  [/\\bbrass\\b/,"Brass"],[/\\balloy\\b/,"Alloy"],[/\\bpearl\\b/,"Pearl"],[/\\bresin\\b/,"Resin"]
+  [/sterling silver|\bsilver\b|\b925\b/,"Silver"],
+  [/gold[- ]?plated|gold[- ]?tone|\b18k\b|\b14k\b|\b22k\b|\b24k\b/,"Gold Plated"],
+  [/\bbrass\b/,"Brass"],[/\balloy\b/,"Alloy"],[/\bpearl\b/,"Pearl"],[/\bresin\b/,"Resin"]
  ];
  const occasionRules:[RegExp,string][]=[
-  [/\\bwedding\\b|\\bbridal\\b|\\bbride\\b|\\bengagement\\b/,"Wedding"],
-  [/\\bparty\\b|\\bevening\\b|\\bcocktail\\b/,"Party"],
-  [/\\bfestive\\b|\\bfestival\\b|\\bcelebration\\b/,"Festive"],
-  [/\\boffice\\b|\\bworkwear\\b|\\bprofessional\\b/,"Office"],
-  [/\\bcasual\\b|\\bweekend\\b|\\btravel\\b/,"Casual"],
-  [/\\beveryday\\b|\\bdaily\\b|\\bevery day\\b/,"Everyday"]
+  [/\bwedding\b|\bbridal\b|\bbride\b|\bengagement\b/,"Wedding"],
+  [/\bparty\b|\bevening\b|\bcocktail\b/,"Party"],
+  [/\bfestive\b|\bfestival\b|\bcelebration\b/,"Festive"],
+  [/\boffice\b|\bworkwear\b|\bprofessional\b/,"Office"],
+  [/\bcasual\b|\bweekend\b|\btravel\b/,"Casual"],
+  [/\beveryday\b|\bdaily\b|\bevery day\b/,"Everyday"]
  ];
  return {...product,material:product.material||materialRules.find(([pattern])=>pattern.test(text))?.[1]||"",occasion:product.occasion||occasionRules.find(([pattern])=>pattern.test(text))?.[1]||""};
 };
