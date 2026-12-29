@@ -107,3 +107,152 @@ on conflict (section_key) do nothing;
 -- After creating the store owner's Supabase Auth user, grant admin access:
 -- UPDATE auth.users SET raw_app_meta_data = coalesce(raw_app_meta_data,'{}'::jsonb) || '{"role":"admin"}'::jsonb WHERE email = 'OWNER_EMAIL';
 -- The user must sign out and sign back in to refresh their JWT.
+
+
+
+-- NIRAV inventory management
+alter table public.products add column if not exists inventory_quantity integer not null default 0;
+alter table public.products add column if not exists track_inventory boolean not null default false;
+
+do $inventory_constraint$
+begin
+  if not exists (select 1 from pg_constraint where conname='products_inventory_quantity_nonnegative' and conrelid='public.products'::regclass) then
+    alter table public.products add constraint products_inventory_quantity_nonnegative check (inventory_quantity >= 0);
+  end if;
+end
+$inventory_constraint$;
+
+create or replace function public.create_nirav_guest_order(
+ p_customer_name text,p_customer_phone text,p_customer_email text,
+ p_city text,p_address text,p_items jsonb
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path to 'public', 'pg_temp'
+as $function$
+declare
+ v_phone text := regexp_replace(coalesce(p_customer_phone,''),'[^0-9]','','g');
+ v_customer_id uuid;
+ v_order_id uuid;
+ v_order_number text;
+ v_item jsonb;
+ v_product_id uuid;
+ v_quantity integer;
+ v_name text;
+ v_image text;
+ v_price numeric;
+ v_track_inventory boolean;
+ v_inventory_quantity integer;
+ v_total numeric := 0;
+ v_normalized_items jsonb := '[]'::jsonb;
+begin
+ if coalesce(trim(p_customer_name),'') = '' then raise exception 'Customer name is required'; end if;
+ if length(v_phone) < 10 or length(v_phone) > 15 then raise exception 'Enter a valid customer phone number'; end if;
+ if jsonb_typeof(coalesce(p_items,'[]'::jsonb)) <> 'array'
+    or jsonb_array_length(coalesce(p_items,'[]'::jsonb)) = 0
+    or jsonb_array_length(p_items) > 50 then
+  raise exception 'Your shopping bag is empty or contains too many items';
+ end if;
+
+ insert into public.customer_contacts(full_name,phone,phone_normalized,email,city,address)
+ values(trim(p_customer_name),trim(p_customer_phone),v_phone,coalesce(trim(p_customer_email),''),coalesce(trim(p_city),''),coalesce(trim(p_address),''))
+ on conflict(phone_normalized) do update set
+  full_name=excluded.full_name,
+  phone=excluded.phone,
+  email=case when excluded.email<>'' then excluded.email else customer_contacts.email end,
+  city=case when excluded.city<>'' then excluded.city else customer_contacts.city end,
+  address=case when excluded.address<>'' then excluded.address else customer_contacts.address end,
+  updated_at=now()
+ returning id into v_customer_id;
+
+ for v_item in select value from jsonb_array_elements(p_items) as t(value) loop
+  begin
+   v_product_id := (v_item->'product'->>'id')::uuid;
+  exception when others then
+   raise exception 'A product in your cart is no longer valid. Please refresh your cart.';
+  end;
+  v_quantity := greatest(1,least(coalesce((v_item->>'quantity')::integer,1),99));
+  select name,image_url,price,track_inventory,inventory_quantity
+   into v_name,v_image,v_price,v_track_inventory,v_inventory_quantity
+  from public.products where id=v_product_id and is_active=true;
+  if not found then raise exception 'A product in your cart is unavailable. Please refresh your cart.'; end if;
+  if v_track_inventory and v_inventory_quantity < v_quantity then
+   raise exception 'Only % units of % are currently available. Please update your bag.',v_inventory_quantity,v_name;
+  end if;
+  v_total := v_total + (v_price*v_quantity);
+  v_normalized_items := v_normalized_items || jsonb_build_array(jsonb_build_object(
+   'product',jsonb_build_object('id',v_product_id,'name',v_name,'price',v_price,'image_url',v_image,'track_inventory',v_track_inventory,'inventory_quantity',v_inventory_quantity),
+   'quantity',v_quantity
+  ));
+ end loop;
+
+ v_order_number := 'NRV-'||to_char(now(),'YYYYMMDD')||'-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,6));
+ insert into public.orders(user_id,customer_id,customer_name,customer_phone,customer_email,order_number,status,payment_status,total_amount,currency,items,shipping_address)
+ values(auth.uid(),v_customer_id,trim(p_customer_name),trim(p_customer_phone),coalesce(trim(p_customer_email),''),v_order_number,'pending','pending',v_total,'INR',v_normalized_items,
+ jsonb_build_object('name',trim(p_customer_name),'phone',trim(p_customer_phone),'email',coalesce(trim(p_customer_email),''),'address',coalesce(trim(p_address),''),'city',coalesce(trim(p_city),''),'country','India'))
+ returning id into v_order_id;
+ return jsonb_build_object('order_id',v_order_id,'order_number',v_order_number,'total_amount',v_total);
+end;
+$function$;
+
+create or replace function public.complete_nirav_paid_order(p_order_id uuid,p_payment_id text)
+returns jsonb
+language plpgsql
+security definer
+set search_path to 'public', 'pg_temp'
+as $function$
+declare
+ v_order public.orders%rowtype;
+ v_line record;
+ v_track_inventory boolean;
+ v_inventory_quantity integer;
+ v_inventory_issue boolean := false;
+ v_inventory_message text := '';
+begin
+ select * into v_order from public.orders where id=p_order_id for update;
+ if not found then raise exception 'Order not found'; end if;
+ if v_order.payment_status='paid' then
+  return jsonb_build_object('order_id',v_order.id,'order_number',v_order.order_number,'total_amount',v_order.total_amount,'inventory_issue',(v_order.admin_notes ilike '%INVENTORY REVIEW REQUIRED%'),'inventory_message',coalesce(v_order.admin_notes,''));
+ end if;
+
+ for v_line in
+  select (entry.value->'product'->>'id')::uuid as product_id,
+         sum(greatest(1,least(coalesce((entry.value->>'quantity')::integer,1),99)))::integer as quantity
+  from jsonb_array_elements(v_order.items) as entry(value)
+  group by 1 order by 1
+ loop
+  select track_inventory,inventory_quantity into v_track_inventory,v_inventory_quantity
+  from public.products where id=v_line.product_id for update;
+  if not found then
+   v_inventory_issue:=true;
+   v_inventory_message:=concat_ws('; ',nullif(v_inventory_message,''),'A product no longer exists ('||v_line.product_id::text||')');
+  elsif v_track_inventory and v_inventory_quantity<v_line.quantity then
+   v_inventory_issue:=true;
+   v_inventory_message:=concat_ws('; ',nullif(v_inventory_message,''),'Insufficient stock for product '||v_line.product_id::text||': '||v_inventory_quantity||' available, '||v_line.quantity||' ordered');
+  end if;
+ end loop;
+
+ if not v_inventory_issue then
+  for v_line in
+   select (entry.value->'product'->>'id')::uuid as product_id,
+          sum(greatest(1,least(coalesce((entry.value->>'quantity')::integer,1),99)))::integer as quantity
+   from jsonb_array_elements(v_order.items) as entry(value)
+   group by 1 order by 1
+  loop
+   update public.products set inventory_quantity=inventory_quantity-v_line.quantity,updated_at=now()
+   where id=v_line.product_id and track_inventory=true;
+  end loop;
+ end if;
+
+ update public.orders
+ set status='pending',payment_status='paid',payment_method='razorpay',razorpay_payment_id=p_payment_id,payment_reference=p_payment_id,
+     admin_notes=case when v_inventory_issue then concat_ws(E'\n',nullif(v_order.admin_notes,''),'PAYMENT RECEIVED - INVENTORY REVIEW REQUIRED: '||v_inventory_message) else v_order.admin_notes end,
+     updated_at=now()
+ where id=v_order.id;
+ return jsonb_build_object('order_id',v_order.id,'order_number',v_order.order_number,'total_amount',v_order.total_amount,'inventory_issue',v_inventory_issue,'inventory_message',v_inventory_message);
+end;
+$function$;
+
+revoke all on function public.complete_nirav_paid_order(uuid,text) from public, anon, authenticated;
+grant execute on function public.complete_nirav_paid_order(uuid,text) to service_role;
