@@ -14,11 +14,29 @@ const fallback:Product[]=[
  {id:"5",name:"Golden Hoops",price:990,compare_at_price:null,image_url:photo("photo-1611591437281-460bfbe1220a"),category:"Earrings",material:"Gold Plated",occasion:"Everyday"},
  {id:"6",name:"Everyday Chain",price:1090,compare_at_price:null,image_url:photo("photo-1617038220319-276d3cfab638"),category:"Necklaces",material:"Gold Plated",occasion:"Casual"}
 ];
-type Product={id:string;name:string;slug?:string;price:number;compare_at_price:number|null;image_url:string;category:string;is_featured?:boolean;material?:string;occasion?:string;is_active?:boolean;track_inventory?:boolean;inventory_quantity?:number};
+type Product={id:string;name:string;slug?:string;price:number;compare_at_price:number|null;image_url:string;category:string;description?:string;is_featured?:boolean;material?:string;occasion?:string;is_active?:boolean;track_inventory?:boolean;inventory_quantity?:number};
 const categories=["All Collections","Necklaces","Earrings","Rings","Bracelets","New Arrivals"];
+const inferProductAttributes=(product:Product)=>{
+ const text=((product.name||"")+" "+(product.description||"")).toLowerCase();
+ const materialRules:[RegExp,string][]=[
+  [/stainless steel|316l|surgical steel/,"Stainless Steel"],
+  [/sterling silver|\\bsilver\\b|\\b925\\b/,"Silver"],
+  [/gold[- ]?plated|gold[- ]?tone|\\b18k\\b|\\b14k\\b|\\b22k\\b|\\b24k\\b/,"Gold Plated"],
+  [/\\bbrass\\b/,"Brass"],[/\\balloy\\b/,"Alloy"],[/\\bpearl\\b/,"Pearl"],[/\\bresin\\b/,"Resin"]
+ ];
+ const occasionRules:[RegExp,string][]=[
+  [/\\bwedding\\b|\\bbridal\\b|\\bbride\\b|\\bengagement\\b/,"Wedding"],
+  [/\\bparty\\b|\\bevening\\b|\\bcocktail\\b/,"Party"],
+  [/\\bfestive\\b|\\bfestival\\b|\\bcelebration\\b/,"Festive"],
+  [/\\boffice\\b|\\bworkwear\\b|\\bprofessional\\b/,"Office"],
+  [/\\bcasual\\b|\\bweekend\\b|\\btravel\\b/,"Casual"],
+  [/\\beveryday\\b|\\bdaily\\b|\\bevery day\\b/,"Everyday"]
+ ];
+ return {...product,material:product.material||materialRules.find(([pattern])=>pattern.test(text))?.[1]||"",occasion:product.occasion||occasionRules.find(([pattern])=>pattern.test(text))?.[1]||""};
+};
 export default function ProductsPage(){
  const [items,setItems]=useState<Product[]>(fallback),[category,setCategory]=useState("All Collections"),[query,setQuery]=useState(""),[minPrice,setMinPrice]=useState(0),[maxPrice,setMaxPrice]=useState(500000),[sort,setSort]=useState("newest"),[materials,setMaterials]=useState<string[]>([]),[occasions,setOccasions]=useState<string[]>([]),[availableOnly,setAvailableOnly]=useState(false),[wishlist,setWishlist]=useState<string[]>([]),[added,setAdded]=useState(""),[mobileFilters,setMobileFilters]=useState(false),[view,setView]=useState<"grid"|"list">("grid"),[menuOpen,setMenuOpen]=useState(false);
- useEffect(()=>{const params=new URLSearchParams(window.location.search);const c=params.get("category");if(c)setCategory(c==="All"||c==="All Collections"?"All Collections":c);try{setWishlist(JSON.parse(localStorage.getItem("nirav-wishlist")||"[]").map((x:any)=>x.id))}catch{};try{const supabase=createClient();supabase.from("products").select("*").eq("is_active",true).order("sort_order").then(({data})=>{if(data?.length)setItems(data as Product[])})}catch{}},[]);
+ useEffect(()=>{const params=new URLSearchParams(window.location.search);const c=params.get("category");if(c)setCategory(c==="All"||c==="All Collections"?"All Collections":c);try{setWishlist(JSON.parse(localStorage.getItem("nirav-wishlist")||"[]").map((x:any)=>x.id))}catch{};try{const supabase=createClient();supabase.from("products").select("*").eq("is_active",true).order("sort_order").then(({data})=>{if(data?.length)setItems((data as Product[]).map(inferProductAttributes))})}catch{}},[]);
  const materialOptions=useMemo(()=>Array.from(new Set(items.map(p=>(p.material||"").trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b)),[items]);
  const occasionOptions=useMemo(()=>Array.from(new Set(items.map(p=>(p.occasion||"").trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b)),[items]);
  const filtered=useMemo(()=>{let list=items.filter(p=>(category==="All Collections"||(category==="New Arrivals"?Boolean(p.is_featured):p.category?.toLowerCase()===category.toLowerCase()))&&p.name.toLowerCase().includes(query.toLowerCase())&&p.price>=minPrice&&p.price<=maxPrice&&(!materials.length||materials.includes(p.material||""))&&(!occasions.length||occasions.includes(p.occasion||""))&&(!availableOnly||!p.track_inventory||Number(p.inventory_quantity||0)>0));if(sort==="price-low")list.sort((a,b)=>a.price-b.price);if(sort==="price-high")list.sort((a,b)=>b.price-a.price);if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));return list},[items,category,query,minPrice,maxPrice,sort,materials,occasions,availableOnly]);
