@@ -24,6 +24,8 @@ create table if not exists public.products (
   description text not null default '',
   material text not null default '',
   occasion text not null default '',
+  materials text[] not null default '{}',
+  occasions text[] not null default '{}',
   material_filter_enabled boolean not null default true,
   occasion_filter_enabled boolean not null default true,
   is_active boolean not null default true,
@@ -48,6 +50,10 @@ create table if not exists public.homepage_sections (
 alter table public.products add column if not exists images text[] not null default '{}';
 alter table public.products add column if not exists material text not null default '';
 alter table public.products add column if not exists occasion text not null default '';
+alter table public.products add column if not exists materials text[] not null default '{}';
+alter table public.products add column if not exists occasions text[] not null default '{}';
+update public.products set materials=array[material]::text[] where cardinality(materials)=0 and nullif(btrim(material),'') is not null;
+update public.products set occasions=array[occasion]::text[] where cardinality(occasions)=0 and nullif(btrim(occasion),'') is not null;
 alter table public.products add column if not exists material_filter_enabled boolean not null default true;
 alter table public.products add column if not exists occasion_filter_enabled boolean not null default true;
 
