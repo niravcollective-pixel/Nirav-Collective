@@ -174,10 +174,11 @@ export default function AccountPage(){
   try{
    const client=createClient();
    const normalized=normalizePhone(phone);
-   const {data,error}=await client.auth.signInWithPassword(
-    {email:phoneLoginEmail(normalized),password},
-    {captchaToken}
-   );
+   const {data,error}=await client.auth.signInWithPassword({
+    email:phoneLoginEmail(normalized),
+    password,
+    options:{captchaToken}
+   });
    if(error)throw error;
    if(!data.user||!data.session)throw new Error("Login did not create a session. Check your mobile number and password.");
    await loadDashboard(data.user,client);
