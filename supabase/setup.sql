@@ -379,3 +379,52 @@ create index if not exists customer_order_lookup_ip_time_idx
 alter table public.customer_order_lookup_attempts enable row level security;
 revoke all on table public.customer_order_lookup_attempts from public, anon, authenticated;
 grant all on table public.customer_order_lookup_attempts to service_role;
+
+
+-- Password-based customer profiles and per-account wishlist
+
+create table if not exists public.customer_profiles (
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ full_name text not null,
+ phone text not null unique,
+ address text not null default '',
+ pincode text not null,
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now(),
+ constraint customer_profiles_full_name_nonempty check (length(btrim(full_name)) > 0),
+ constraint customer_profiles_phone_format check (phone ~ '^\+[1-9][0-9]{7,14}$'),
+ constraint customer_profiles_pincode_format check (pincode ~ '^[1-9][0-9]{5}$')
+);
+
+create table if not exists public.customer_wishlist (
+ user_id uuid not null references auth.users(id) on delete cascade,
+ product_id uuid not null references public.products(id) on delete cascade,
+ created_at timestamptz not null default now(),
+ primary key (user_id,product_id)
+);
+
+alter table public.customer_profiles enable row level security;
+alter table public.customer_wishlist enable row level security;
+
+revoke all on public.customer_profiles from public,anon;
+revoke all on public.customer_wishlist from public,anon;
+grant select,insert,update,delete on public.customer_profiles to authenticated;
+grant select,insert,update,delete on public.customer_wishlist to authenticated;
+
+drop policy if exists "Customers manage their own profile" on public.customer_profiles;
+create policy "Customers manage their own profile"
+ on public.customer_profiles
+ for all
+ to authenticated
+ using ((select auth.uid())=user_id)
+ with check ((select auth.uid())=user_id);
+
+drop policy if exists "Customers manage their own wishlist" on public.customer_wishlist;
+create policy "Customers manage their own wishlist"
+ on public.customer_wishlist
+ for all
+ to authenticated
+ using ((select auth.uid())=user_id)
+ with check ((select auth.uid())=user_id);
+
+create index if not exists customer_wishlist_product_idx on public.customer_wishlist(product_id);
