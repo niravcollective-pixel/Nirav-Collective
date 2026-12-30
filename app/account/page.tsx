@@ -1,6 +1,7 @@
 "use client";
 
-import {useEffect,useRef,useState,FormEvent} from "react";
+import {useEffect,useRef,useState} from "react";
+import type {FormEvent} from "react";
 import Link from "next/link";
 import {createClient} from "@/lib/supabase/client";
 import {formatINR} from "@/lib/store";
