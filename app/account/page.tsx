@@ -1,7 +1,7 @@
 "use client";
-import {useCallback,useEffect,useRef,useState} from "react";
+
+import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
-import {createClient} from "@/lib/supabase/client";
 
 declare global {
  interface Window {
@@ -13,89 +13,67 @@ declare global {
  }
 }
 
-type CustomerProfile={full_name:string;phone:string;email:string;city:string;address:string};
-type OrderItem={product?:{id?:string;name?:string;price?:number;image_url?:string};quantity?:number};
-type CustomerOrder={id:string;order_number:string;status:string;payment_status:string;payment_method:string;total_amount:number;currency:string;items:OrderItem[];shipping_address:Record<string,string>;created_at:string;expected_delivery_date:string|null};
-type LookupPayload={profile:CustomerProfile|null;orders:CustomerOrder[];phone:string};
+type OrderSummary={
+ id:string;
+ reference:string;
+ status:string;
+ created_at:string;
+};
+type LookupResult={
+ maskedPhone:string;
+ orders:OrderSummary[];
+};
 
-const turnstileSiteKey=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY||"";
-const formatINR=(value:number)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(value||0));
-const digitsOnly=(value:string)=>value.replace(/[^0-9]/g,"");
-function normalizePhone(value:string){
- const digits=digitsOnly(value);
- if(digits.length===10)return "+91"+digits;
- if(digits.length===12&&digits.startsWith("91"))return "+"+digits;
- if(value.trim().startsWith("+")&&digits.length>=11&&digits.length<=15)return "+"+digits;
- throw new Error("Enter a valid mobile number with country code, or a 10-digit Indian mobile number.");
+const siteKey=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY||"";
+
+function normalizeIndianPhone(value:string){
+ const digits=value.replace(/\D/g,"");
+ if(digits.length===10)return digits;
+ if(digits.length===12&&digits.startsWith("91"))return digits.slice(2);
+ if(value.trim().startsWith("+91")&&digits.length===12)return digits.slice(2);
+ throw new Error("Enter a valid 10-digit Indian mobile number.");
+}
+
+function readableStatus(value:string){
+ return String(value||"pending").replace(/[_-]/g," ").replace(/\b\w/g,(char)=>char.toUpperCase());
 }
 
 export default function AccountPage(){
- const clientRef=useRef<ReturnType<typeof createClient>|null>(null);
  const captchaRef=useRef<HTMLDivElement|null>(null);
  const widgetIdRef=useRef<string|null>(null);
- const [step,setStep]=useState<"phone"|"otp"|"history">("phone");
  const [phone,setPhone]=useState("");
- const [phoneE164,setPhoneE164]=useState("");
- const [otp,setOtp]=useState("");
  const [captchaToken,setCaptchaToken]=useState("");
- const [profile,setProfile]=useState<CustomerProfile|null>(null);
- const [orders,setOrders]=useState<CustomerOrder[]>([]);
- const [verifiedPhone,setVerifiedPhone]=useState("");
+ const [orders,setOrders]=useState<OrderSummary[]>([]);
+ const [maskedPhone,setMaskedPhone]=useState("");
+ const [submitted,setSubmitted]=useState(false);
  const [error,setError]=useState("");
- const [message,setMessage]=useState("");
  const [busy,setBusy]=useState(false);
- const [loadingHistory,setLoadingHistory]=useState(false);
-
- const loadCustomerHistory=useCallback(async(accessToken:string)=>{
-  setLoadingHistory(true);setError("");
-  try{
-   const response=await fetch("/api/customer/orders",{headers:{Authorization:"Bearer "+accessToken},cache:"no-store"});
-   const payload=await response.json();
-   if(!response.ok)throw new Error(payload.error||"Could not load your order history.");
-   const result=payload as LookupPayload;
-   setProfile(result.profile);
-   setOrders(Array.isArray(result.orders)?result.orders:[]);
-   setVerifiedPhone(result.phone||"");
-   setStep("history");
-  }catch(err:any){setError(err?.message||"Could not load your account details.");}
-  finally{setLoadingHistory(false);}
- },[]);
 
  useEffect(()=>{
-  try{
-   const client=createClient();
-   clientRef.current=client;
-   client.auth.getSession().then(({data,error})=>{
-    if(error){setError(error.message);return;}
-    const session=data.session;
-    if(session?.user?.phone){
-     setPhone(session.user.phone);
-     setPhoneE164(session.user.phone);
-     loadCustomerHistory(session.access_token);
-    }
-   });
-  }catch(err:any){setError(err?.message||"Supabase is not configured.");}
- },[loadCustomerHistory]);
-
- useEffect(()=>{
-  if(!turnstileSiteKey||step!=="phone")return;
+  if(!siteKey)return;
   let script:HTMLScriptElement|null=null;
   let onLoad:(()=>void)|null=null;
+
   const renderWidget=()=>{
    if(!window.turnstile||!captchaRef.current||widgetIdRef.current)return;
    widgetIdRef.current=window.turnstile.render(captchaRef.current,{
-    sitekey:turnstileSiteKey,
+    sitekey:siteKey,
     theme:"light",
+    size:"flexible",
     callback:(token:string)=>{setCaptchaToken(token);setError("");},
     "expired-callback":()=>setCaptchaToken(""),
-    "error-callback":()=>{setCaptchaToken("");setError("CAPTCHA could not be verified. Please refresh the challenge.");}
+    "error-callback":()=>{setCaptchaToken("");setError("The security check could not load. Please refresh and try again.");}
    });
   };
-  if(window.turnstile){renderWidget();}
+
+  if(window.turnstile)renderWidget();
   else{
-   script=document.getElementById("nirav-turnstile-script") as HTMLScriptElement|null;
-   if(script){onLoad=renderWidget;script.addEventListener("load",onLoad);}
-   else{
+   const existing=document.getElementById("nirav-turnstile-script") as HTMLScriptElement|null;
+   if(existing){
+    script=existing;
+    onLoad=renderWidget;
+    existing.addEventListener("load",onLoad);
+   }else{
     script=document.createElement("script");
     script.id="nirav-turnstile-script";
     script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -105,6 +83,7 @@ export default function AccountPage(){
     document.head.appendChild(script);
    }
   }
+
   return()=>{
    if(script&&onLoad)script.removeEventListener("load",onLoad);
    if(widgetIdRef.current&&window.turnstile){
@@ -112,105 +91,104 @@ export default function AccountPage(){
     widgetIdRef.current=null;
    }
   };
- },[step]);
+ },[]);
 
- async function sendCode(event:React.FormEvent<HTMLFormElement>){
-  event.preventDefault();setBusy(true);setError("");setMessage("");
-  if(!turnstileSiteKey){setError("CAPTCHA is not configured yet. Add the Cloudflare Turnstile site key to Vercel first.");setBusy(false);return;}
-  if(!captchaToken){setError("Please complete the CAPTCHA before requesting your verification code.");setBusy(false);return;}
+ async function lookupOrders(event:React.FormEvent<HTMLFormElement>){
+  event.preventDefault();
+  setError("");
+  setBusy(true);
+  setSubmitted(false);
+  setOrders([]);
+
+  if(!siteKey){setError("The CAPTCHA widget has not been configured yet.");setBusy(false);return;}
+  if(!captchaToken){setError("Please complete the CAPTCHA security check.");setBusy(false);return;}
+
   try{
-   const normalized=normalizePhone(phone);
-   const client=clientRef.current||createClient();
-   clientRef.current=client;
-   const {error}=await client.auth.signInWithOtp({phone:normalized,options:{captchaToken}});
-   if(error)throw error;
-   setPhoneE164(normalized);
-   setOtp("");
-   setStep("otp");
-   setMessage("A 6-digit verification code has been sent to "+normalized+".");
+   const normalizedPhone=normalizeIndianPhone(phone);
+   const response=await fetch("/api/customer/orders",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({phone:normalizedPhone,captchaToken}),
+    cache:"no-store"
+   });
+   const payload=await response.json();
+   if(!response.ok)throw new Error(payload.error||"We could not look up orders for this number.");
+   setOrders(Array.isArray(payload.orders)?payload.orders:[]);
+   setMaskedPhone(String(payload.maskedPhone||""));
+   setSubmitted(true);
+  }catch(err:any){
+   setError(err?.message||"Something went wrong. Please try again.");
+  }finally{
+   setBusy(false);
    setCaptchaToken("");
-  }catch(err:any){setError(err?.message||"Could not send the verification code. Check the number and try again.");}
-  finally{setBusy(false);}
+   if(widgetIdRef.current&&window.turnstile)window.turnstile.reset(widgetIdRef.current);
+  }
  }
 
- async function verifyCode(event:React.FormEvent<HTMLFormElement>){
-  event.preventDefault();setBusy(true);setError("");setMessage("");
-  if(!/^\d{6}$/.test(otp.trim())){setError("Enter the 6-digit code sent to your phone.");setBusy(false);return;}
-  try{
-   const client=clientRef.current||createClient();
-   clientRef.current=client;
-   const {data,error}=await client.auth.verifyOtp({phone:phoneE164,token:otp.trim(),type:"sms"});
-   if(error)throw error;
-   if(!data.session)throw new Error("Phone verification did not create a secure session. Please try again.");
-   await loadCustomerHistory(data.session.access_token);
-  }catch(err:any){setError(err?.message||"The verification code is incorrect or has expired.");}
-  finally{setBusy(false);}
+ function resetLookup(){
+  setPhone("");
+  setOrders([]);
+  setMaskedPhone("");
+  setSubmitted(false);
+  setError("");
+  setCaptchaToken("");
+  if(widgetIdRef.current&&window.turnstile)window.turnstile.reset(widgetIdRef.current);
  }
 
- async function resendCode(){
-  setStep("phone");setMessage("Complete the CAPTCHA again, then request a new code.");
-  setError("");setCaptchaToken("");setOtp("");
-  try{const client=clientRef.current||createClient();if(widgetIdRef.current&&window.turnstile)window.turnstile.reset(widgetIdRef.current);}catch{}
- }
+ return <main className="account-page account-lookup-page">
+  <header className="account-lookup-header">
+   <Link href="/" className="account-logo">NIRAV<small>Wear your worth</small></Link>
+   <Link href="/products" className="account-continue-link">Explore collections <span>↗</span></Link>
+  </header>
 
- async function signOut(){
-  setBusy(true);setError("");
-  try{
-   const client=clientRef.current||createClient();
-   const {error}=await client.auth.signOut();
-   if(error)throw error;
-   setStep("phone");setPhone("");setPhoneE164("");setOtp("");setCaptchaToken("");
-   setProfile(null);setOrders([]);setVerifiedPhone("");setMessage("You have signed out.");
-  }catch(err:any){setError(err?.message||"Could not sign out.");}
-  finally{setBusy(false);}
- }
+  <div className="account-lookup-layout">
+   <aside className="account-lookup-intro">
+    <span className="account-lookup-kicker">NIRAV CUSTOMER CARE</span>
+    <h1>Your orders.<br/>One simple place.</h1>
+    <p>Check recent order progress using the mobile number you shared at checkout. No account creation or password is required.</p>
+    <div className="account-lookup-points">
+     <div><span>01</span><p><b>Enter your mobile number</b><small>Use the same number entered during checkout.</small></p></div>
+     <div><span>02</span><p><b>Complete the security check</b><small>CAPTCHA helps prevent automated lookups.</small></p></div>
+     <div><span>03</span><p><b>View recent order activity</b><small>See masked order references and their current status.</small></p></div>
+    </div>
+    <div className="account-lookup-footnote"><span>✧</span> Crafted with care. Delivered with trust.</div>
+   </aside>
 
- return <main className="account-page">
-  <Link href="/" className="account-logo">NIRAV<small>Wear your worth</small></Link>
-  <section className={step==="history"?"account-history-panel":""}>
-   <p className="eyebrow">WELCOME TO NIRAV</p>
-   {step==="phone"&&<>
-    <h1>Find your orders</h1>
-    <p>Use the mobile number you entered at checkout. We’ll verify that you own the number before showing your saved customer details and past orders.</p>
-    <form onSubmit={sendCode}>
-     <label>Mobile number<input value={phone} onChange={e=>setPhone(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" placeholder="10-digit mobile number" required/></label>
-     {turnstileSiteKey?<div className="account-captcha-wrap"><span>Security check</span><div ref={captchaRef}/></div>:<div className="account-setup-notice">CAPTCHA setup required: add <b>NEXT_PUBLIC_TURNSTILE_SITE_KEY</b> in Vercel and configure the Turnstile secret in Supabase Auth.</div>}
-     {error&&<div className="admin-error">{error}</div>}
-     {message&&<div className="admin-saved">{message}</div>}
-     <button className="button button-dark" disabled={busy||!turnstileSiteKey||!captchaToken}>{busy?"Sending code…":"Send verification code"}</button>
-    </form>
-    <p className="account-security-note">Your phone number is used to find the customer record. CAPTCHA helps block automated requests; the SMS code verifies phone ownership.</p>
-   </>}
-   {step==="otp"&&<>
-    <h1>Verify your number</h1>
-    <p>Enter the 6-digit code sent to <b>{phoneE164}</b>.</p>
-    <form onSubmit={verifyCode}>
-     <label>Verification code<input value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} inputMode="numeric" autoComplete="one-time-code" placeholder="000000" maxLength={6} required/></label>
-     {error&&<div className="admin-error">{error}</div>}
-     {message&&<div className="admin-saved">{message}</div>}
-     <button className="button button-dark" disabled={busy||otp.length!==6}>{busy?"Verifying…":"Verify & view orders"}</button>
-    </form>
-    <button className="account-switch" onClick={resendCode}>Use another number / resend code</button>
-   </>}
-   {step==="history"&&<>
-    <div className="account-history-heading"><div><h1>Your NIRAV account</h1><p>Verified phone: <b>{verifiedPhone}</b></p></div><button className="account-signout" onClick={signOut} disabled={busy}>Sign out</button></div>
-    {loadingHistory?<p>Loading your saved customer details…</p>:<>
-     <div className="account-customer-card">
-      <div className="account-customer-avatar">{(profile?.full_name||"N").trim().charAt(0).toUpperCase()}</div>
-      <div><strong>{profile?.full_name||"NIRAV customer"}</strong><span>{profile?.phone||verifiedPhone}</span>{profile?.email&&<span>{profile.email}</span>}{profile?.city&&<span>{profile.city}</span>}{profile?.address&&<span>{profile.address}</span>}</div>
-     </div>
-     <div className="account-orders-heading"><h2>Order history</h2><span>{orders.length} order{orders.length===1?"":"s"}</span></div>
-     {orders.length? <div className="account-orders-list">{orders.map(order=><article className="account-order-card" key={order.id}>
-      <div className="account-order-top"><div><small>ORDER NUMBER</small><strong>{order.order_number}</strong><span>{new Date(order.created_at).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}</span></div><strong className="account-order-total">{formatINR(order.total_amount)}</strong></div>
-      <div className="account-order-statuses"><span>Order: <b>{String(order.status||"pending").replace(/_/g," ")}</b></span><span>Payment: <b>{String(order.payment_status||"pending").replace(/_/g," ")}</b></span></div>
-      <div className="account-order-items">{(order.items||[]).map((item,index)=><div key={item.product?.id||index}><span>{item.product?.name||"Jewellery item"} × {Number(item.quantity||1)}</span><b>{formatINR(Number(item.product?.price||0)*Number(item.quantity||1))}</b></div>)}</div>
-      {order.shipping_address&&<p className="account-order-address"><b>Delivery address:</b> {[order.shipping_address.address,order.shipping_address.city,order.shipping_address.postal_code,order.shipping_address.pincode].filter(Boolean).join(", ")||"Address saved with order"}</p>}
-      {order.expected_delivery_date&&<p className="account-order-address"><b>Expected delivery:</b> {new Date(order.expected_delivery_date).toLocaleDateString("en-IN")}</p>}
-     </article>)}</div>:<div className="account-no-orders"><h3>No previous orders found</h3><p>Orders placed with this verified mobile number will appear here after checkout.</p><Link href="/products" className="button button-dark">Explore jewellery</Link></div>}
+   <section className="account-lookup-card">
+    {!submitted?<>
+     <div className="account-lookup-card-icon">♢</div>
+     <p className="eyebrow">ORDER LOOKUP</p>
+     <h2>Find your order</h2>
+     <p className="account-lookup-card-copy">Enter your registered mobile number to check recent order updates.</p>
+     <form onSubmit={lookupOrders}>
+      <label className="account-phone-label">Mobile number
+       <div className="account-phone-input"><span>+91</span><input type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="Enter 10-digit number" value={phone} onChange={e=>setPhone(e.target.value.replace(/[^\d ]/g,"").slice(0,12))} maxLength={12} required/></div>
+      </label>
+      <div className="account-captcha-area">
+       <span className="account-form-label">Security verification</span>
+       {siteKey?<div ref={captchaRef} className="account-turnstile"/>:<div className="account-config-message">CAPTCHA setup is required before order lookup can be enabled.</div>}
+      </div>
+      {error&&<div className="account-lookup-error" role="alert">{error}</div>}
+      <button className="account-lookup-submit" type="submit" disabled={busy||!siteKey||!captchaToken}>{busy?<><span className="account-button-spinner"/> Checking orders…</>:"Continue securely"}</button>
+     </form>
+     <p className="account-lookup-privacy"><span>♧</span> For privacy, this phone-only lookup shows limited order information. It never displays customer names, addresses, product details or payment information.</p>
+    </>:<>
+     <div className="account-lookup-success-icon">✓</div>
+     <p className="eyebrow">LOOKUP COMPLETE</p>
+     <h2>Recent order activity</h2>
+     <p className="account-lookup-card-copy">Showing available updates for mobile number <b>{maskedPhone}</b>.</p>
+     {orders.length?<div className="account-lookup-results">
+      {orders.map(order=><article className="account-lookup-order" key={order.id}>
+       <div><small>ORDER REFERENCE</small><strong>{order.reference}</strong><span>{new Date(order.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</span></div>
+       <span className={"account-lookup-status status-"+String(order.status||"pending").toLowerCase().replace(/[^a-z0-9]+/g,"-")}>{readableStatus(order.status)}</span>
+      </article>)}
+     </div>:<div className="account-lookup-empty"><span>◇</span><b>No recent orders found</b><p>Check that you entered the same mobile number used at checkout. Very recent orders may take a short time to appear.</p></div>}
+     <p className="account-lookup-privacy"><span>♧</span> This is a limited order-status view. Contact NIRAV customer care for delivery-address or other personal order details.</p>
+     <button className="account-lookup-secondary" type="button" onClick={resetLookup}>Check another number</button>
     </>}
-    {error&&<div className="admin-error">{error}</div>}
-   </>}
-  </section>
-  <Link href="/" className="back-link">← Continue shopping</Link>
+   </section>
+  </div>
+
+  <footer className="account-lookup-footer"><Link href="/">← Back to NIRAV</Link><span>© NIRAV · Wear your worth</span><Link href="/contact">Need help?</Link></footer>
  </main>;
 }
