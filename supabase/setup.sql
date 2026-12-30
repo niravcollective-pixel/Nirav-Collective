@@ -362,3 +362,20 @@ $function$;
 
 revoke all on function public.get_nirav_customer_history() from public, anon;
 grant execute on function public.get_nirav_customer_history() to authenticated;
+
+
+-- Rate limits for CAPTCHA-protected phone-only order lookup.
+-- The table is accessed only by the server using the Supabase secret/service role key.
+create table if not exists public.customer_order_lookup_attempts (
+ id uuid primary key default gen_random_uuid(),
+ phone_hash text not null,
+ ip_hash text not null,
+ created_at timestamptz not null default now()
+);
+create index if not exists customer_order_lookup_phone_time_idx
+ on public.customer_order_lookup_attempts(phone_hash,created_at desc);
+create index if not exists customer_order_lookup_ip_time_idx
+ on public.customer_order_lookup_attempts(ip_hash,created_at desc);
+alter table public.customer_order_lookup_attempts enable row level security;
+revoke all on table public.customer_order_lookup_attempts from public, anon, authenticated;
+grant all on table public.customer_order_lookup_attempts to service_role;
