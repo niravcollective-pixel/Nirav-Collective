@@ -24,13 +24,29 @@ export default function Home(){
  const [products,setProducts]=useState<Product[]>(fallbackProducts),[categories,setCategories]=useState(fallbackCategories),[sections,setSections]=useState<any[]>([]),[customerReviews,setCustomerReviews]=useState<CustomerReview[]>([]);
  const [email,setEmail]=useState(""),[subscribed,setSubscribed]=useState(false),[activeSlide,setActiveSlide]=useState(0);
  const homepageSlides=heroSlides.map((slide,index)=>{const record=sections.find((section:any)=>section.section_key===`slide-${index+1}`);return {...slide,image:record?.image_url||slide.image,title:record?.title||slide.title,subtitle:record?.subtitle||slide.subtitle,button:record?.button_text||slide.button,button_url:record?.button_url||(slide.category?"/products?category="+encodeURIComponent(slide.category):"/products"),is_active:record?record.is_active!==false:true};}).filter(slide=>slide.is_active);
- useEffect(()=>{try{setCart(JSON.parse(localStorage.getItem("nirav-cart")||"[]"));setWishlist(JSON.parse(localStorage.getItem("nirav-wishlist")||"[]"))}catch{};try{const supabase=createClient();Promise.all([supabase.from("products").select("*").eq("is_active",true).order("sort_order"),supabase.from("categories").select("*").eq("is_active",true).order("sort_order"),supabase.from("homepage_sections").select("*").eq("is_active",true).order("sort_order"),supabase.from("customer_reviews").select("*").eq("is_active",true).order("sort_order")]).then(([p,c,s,r])=>{if(p.data?.length)setProducts(p.data as Product[]);if(c.data?.length)setCategories(c.data.map(x=>({name:x.name,image:x.image_url})));if(s.data)setSections(s.data);if(r.data)setCustomerReviews(r.data as CustomerReview[])}).catch(()=>{});}catch{}},[]);
+ useEffect(()=>{try{setCart(JSON.parse(localStorage.getItem("nirav-cart")||"[]"));setWishlist(JSON.parse(localStorage.getItem("nirav-wishlist")||"[]"))}catch{};try{const supabase=createClient();supabase.auth.getUser().then(async({data})=>{if(!data.user)return;const {data:saved}=await supabase.from("customer_wishlist").select("product_id").eq("user_id",data.user.id);const ids=(saved||[]).map((row:any)=>row.product_id);if(!ids.length){setWishlist([]);localStorage.setItem("nirav-wishlist","[]");return;}const {data:items}=await supabase.from("products").select("*").in("id",ids).eq("is_active",true);if(items){setWishlist(items as Product[]);localStorage.setItem("nirav-wishlist",JSON.stringify(items));}}).catch(()=>{});Promise.all([supabase.from("products").select("*").eq("is_active",true).order("sort_order"),supabase.from("categories").select("*").eq("is_active",true).order("sort_order"),supabase.from("homepage_sections").select("*").eq("is_active",true).order("sort_order"),supabase.from("customer_reviews").select("*").eq("is_active",true).order("sort_order")]).then(([p,c,s,r])=>{if(p.data?.length)setProducts(p.data as Product[]);if(c.data?.length)setCategories(c.data.map(x=>({name:x.name,image:x.image_url})));if(s.data)setSections(s.data);if(r.data)setCustomerReviews(r.data as CustomerReview[])}).catch(()=>{});}catch{}},[]);
  useEffect(()=>{if(!homepageSlides.length){setActiveSlide(0);return;}if(activeSlide>=homepageSlides.length)setActiveSlide(0);const timer=window.setInterval(()=>setActiveSlide(i=>(i+1)%homepageSlides.length),4500);return()=>window.clearInterval(timer)},[homepageSlides.length]);
  const goToSlide=(index:number)=>setActiveSlide((index+homepageSlides.length)%homepageSlides.length);
  const persistCart=(v:CartItem[])=>{setCart(v);localStorage.setItem("nirav-cart",JSON.stringify(v))};
  const persistWishlist=(v:Product[])=>{setWishlist(v);localStorage.setItem("nirav-wishlist",JSON.stringify(v))};
  const addCart=(p:Product)=>{const found=cart.find(x=>x.product.id===p.id);const stock=Number(p.inventory_quantity||0);if(p.track_inventory&&stock<=0)return;if(p.track_inventory&&Number(found?.quantity||0)+1>stock){setPanel("cart");return;}persistCart(found?cart.map(x=>x.product.id===p.id?{...x,quantity:x.quantity+1}:x):[...cart,{product:p,quantity:1}]);setPanel("cart")};
- const toggleWish=(p:Product)=>persistWishlist(wishlist.some(x=>x.id===p.id)?wishlist.filter(x=>x.id!==p.id):[...wishlist,p]);
+ const toggleWish=async(p:Product)=>{
+  const saved=wishlist.some(x=>x.id===p.id);
+  const next=saved?wishlist.filter(x=>x.id!==p.id):[...wishlist,p];
+  if(!saved){
+   const client=createClient();
+   const {data:{user}}=await client.auth.getUser();
+   persistWishlist(next);
+   if(!user){window.location.href="/account?mode=register&reason=wishlist";return;}
+   const {error}=await client.from("customer_wishlist").upsert({user_id:user.id,product_id:p.id},{onConflict:"user_id,product_id"});
+   if(error){persistWishlist(wishlist);return;}
+  }else{
+   const client=createClient();
+   const {data:{user}}=await client.auth.getUser();
+   if(user){const {error}=await client.from("customer_wishlist").delete().eq("user_id",user.id).eq("product_id",p.id);if(error)return;}
+   persistWishlist(next);
+  }
+ };
  const filtered=useMemo(()=>products.filter(p=>(selectedCategory==="All"|| (selectedCategory==="New Arrivals"?Boolean((p as any).is_featured):p.category===selectedCategory))&&(!query||p.name.toLowerCase().includes(query.toLowerCase())||p.category.toLowerCase().includes(query.toLowerCase()))),[products,selectedCategory,query]);
  const total=cart.reduce((sum,x)=>sum+x.product.price*x.quantity,0);
  const hero=sections.find(s=>s.section_key==="hero"),everyday=sections.find(s=>s.section_key==="everyday"),arrivals=sections.find(s=>s.section_key==="arrivals");
