@@ -28,6 +28,14 @@ function normalizePhone(value:string){
  if(digits.length===12&&digits.startsWith("91"))return "+"+digits;
  throw new Error("Enter a valid 10-digit Indian mobile number.");
 }
+// Supabase Phone Auth requires an SMS provider. NIRAV uses the Email/Password
+// provider internally with a deterministic private identifier so shoppers still
+// enter only their phone number and password. No email is sent when confirmations
+// are disabled in Supabase Auth.
+function phoneLoginEmail(phone:string){
+ const digits=phone.replace(/\D/g,"");
+ return "customer-"+digits+"@accounts.niravcollective.in";
+}
 function prettyStatus(value:string){return String(value||"pending").replace(/[_-]/g," ").replace(/\b\w/g,c=>c.toUpperCase());}
 
 export default function AccountPage(){
@@ -166,11 +174,10 @@ export default function AccountPage(){
   try{
    const client=createClient();
    const normalized=normalizePhone(phone);
-   const {data,error}=await client.auth.signInWithPassword({
-    phone:normalized,
-    password,
-    options:{captchaToken}
-   });
+   const {data,error}=await client.auth.signInWithPassword(
+    {email:phoneLoginEmail(normalized),password},
+    {captchaToken}
+   );
    if(error)throw error;
    if(!data.user||!data.session)throw new Error("Login did not create a session. Check your mobile number and password.");
    await loadDashboard(data.user,client);
@@ -189,17 +196,17 @@ export default function AccountPage(){
    const client=createClient();
    const normalized=normalizePhone(phone);
    const {data,error}=await client.auth.signUp({
-    phone:normalized,
+    email:phoneLoginEmail(normalized),
     password,
     options:{
      captchaToken,
-     data:{full_name:fullName.trim()}
+     data:{full_name:fullName.trim(),phone:normalized,phone_login:true}
     }
    });
    if(error)throw error;
    if(!data.user)throw new Error("Supabase did not create the customer account.");
    if(!data.session){
-    throw new Error("Supabase is still asking for phone confirmation. In Supabase Dashboard, enable Phone provider and turn OFF Confirm phone to use your requested no-OTP registration.");
+    throw new Error("Supabase is still asking for email confirmation. In Supabase Dashboard, enable Email provider and turn OFF Confirm email to use phone-and-password accounts without email verification.");
    }
    const {error:profileError}=await client.from("customer_profiles").upsert({
     user_id:data.user.id,
@@ -223,7 +230,7 @@ export default function AccountPage(){
   try{
    if(!/^[1-9][0-9]{5}$/.test(pincode.trim()))throw new Error("Enter a valid 6-digit Indian PIN code.");
    const client=createClient();
-   const normalized=customer.phone||normalizePhone(phone);
+   const normalized=customer.phone||customer.user_metadata?.phone||normalizePhone(phone);
    const {error}=await client.from("customer_profiles").upsert({
     user_id:customer.id,
     full_name:fullName.trim(),
