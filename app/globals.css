@@ -1065,3 +1065,90 @@
  .account-order-total{font-size:13px}
  .account-customer-card{align-items:flex-start}
 }
+
+
+/* NIRAV phone + CAPTCHA order lookup - desktop and mobile */
+.account-lookup-page{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:22px clamp(18px,5vw,76px) 18px;background:#faf7f2}
+.account-lookup-header{width:100%;max-width:1240px;margin:0 auto 34px;display:flex;align-items:center;justify-content:space-between;padding:4px 0 17px;border-bottom:1px solid #e8ded5}
+.account-lookup-header .account-logo{align-items:flex-start;font-size:35px}
+.account-continue-link{font-size:11px;color:#644b3d;text-decoration:none}
+.account-continue-link span{margin-left:5px}
+.account-lookup-layout{width:100%;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.82fr);gap:clamp(30px,6vw,88px);align-items:center;flex:1}
+.account-lookup-intro{padding:28px 0}
+.account-lookup-kicker{display:inline-block;margin-bottom:19px;color:#9c8068;font-size:9px;font-weight:800;letter-spacing:2px}
+.account-lookup-intro h1{margin:0 0 18px;color:#482015;font:400 clamp(39px,5.4vw,66px)/1.08 'Playfair Display',serif;letter-spacing:-1.7px}
+.account-lookup-intro>p{max-width:440px;margin:0;color:#7e7067;font-size:13px;line-height:1.8}
+.account-lookup-points{display:flex;flex-direction:column;gap:19px;margin:34px 0 0}
+.account-lookup-points>div{display:flex;align-items:flex-start;gap:14px}
+.account-lookup-points>div>span{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border:1px solid #d9c8b9;border-radius:50%;color:#7f5a43;font-size:9px}
+.account-lookup-points p{display:flex;flex-direction:column;gap:4px;margin:0}
+.account-lookup-points b{color:#4d372b;font-size:11px;font-weight:700}
+.account-lookup-points small{color:#8c7d72;font-size:10px;line-height:1.5}
+.account-lookup-footnote{margin-top:43px;color:#927b68;font:italic 12px 'Playfair Display',serif}
+.account-lookup-footnote span{margin-right:7px;color:#9e7757}
+.account-lookup-card{width:100%;max-width:470px;justify-self:end;padding:clamp(23px,3.2vw,36px);border:1px solid #e9dfd6;border-radius:10px;background:#fff;box-shadow:0 15px 55px rgba(61,37,23,.06)}
+.account-lookup-card-icon,.account-lookup-success-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:18px;border-radius:50%;background:#f6eee7;color:#6b4630;font-size:23px}
+.account-lookup-card>.eyebrow{margin:0 0 8px;color:#a1846d;font-size:8px;font-weight:800;letter-spacing:1.8px}
+.account-lookup-card h2{margin:0 0 9px;color:#482015;font:400 29px/1.2 'Playfair Display',serif}
+.account-lookup-card-copy{margin:0 0 23px;color:#85776d;font-size:11px;line-height:1.7}
+.account-lookup-card-copy b{color:#5a4031;font-weight:700}
+.account-lookup-card form{display:flex;flex-direction:column;gap:17px;margin:0}
+.account-phone-label{display:flex;flex-direction:column;gap:8px;color:#614a3d;font-size:10px;font-weight:700}
+.account-phone-input{display:flex;align-items:center;min-height:47px;border:1px solid #e3d8ce;border-radius:6px;background:#fff;overflow:hidden}
+.account-phone-input>span{display:grid;place-items:center;align-self:stretch;padding:0 13px;border-right:1px solid #eee5dd;background:#faf7f3;color:#604637;font-size:12px;font-weight:700}
+.account-phone-input input{width:100%;min-width:0;height:47px;padding:0 13px;border:0;outline:0;background:transparent;color:#38281f;font:13px 'DM Sans',sans-serif;letter-spacing:.3px}
+.account-phone-input:focus-within{border-color:#987459;box-shadow:0 0 0 3px rgba(152,116,89,.1)}
+.account-phone-input input::placeholder{color:#b0a49a}
+.account-captcha-area{display:flex;flex-direction:column;gap:8px}
+.account-form-label{color:#614a3d;font-size:10px;font-weight:700}
+.account-turnstile{min-height:66px;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}
+.account-config-message{padding:12px;border:1px dashed #dfc9ae;border-radius:6px;background:#fffaf2;color:#8b673c;font-size:10px;line-height:1.5}
+.account-lookup-submit{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:47px;border:0;border-radius:5px;background:#482015;color:#fff;font-size:11px;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:background .2s,transform .2s}
+.account-lookup-submit:hover:not(:disabled){background:#603020;transform:translateY(-1px)}
+.account-lookup-submit:disabled{opacity:.48;cursor:not-allowed}
+.account-button-spinner{width:13px;height:13px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:accountspin .7s linear infinite}
+@keyframes accountspin{to{transform:rotate(360deg)}}
+.account-lookup-error{padding:11px 12px;border:1px solid #eed0cb;border-radius:5px;background:#fff3f1;color:#9a4037;font-size:10px;line-height:1.5}
+.account-lookup-privacy{display:flex;align-items:flex-start;gap:7px;margin:17px 0 0;color:#93857b;font-size:9px;line-height:1.65}
+.account-lookup-privacy span{flex:0 0 auto;color:#95775e}
+.account-lookup-success-icon{background:#edf5ed;color:#4b8055;font-size:19px}
+.account-lookup-results{display:flex;flex-direction:column;gap:9px;margin:18px 0}
+.account-lookup-order{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid #eee5dd;border-radius:6px;background:#fffdfa}
+.account-lookup-order>div{display:flex;flex-direction:column;gap:4px}
+.account-lookup-order small{color:#a18a77;font-size:7px;font-weight:800;letter-spacing:1.3px}
+.account-lookup-order>div>strong{color:#4e3022;font-size:13px;letter-spacing:1px}
+.account-lookup-order>div>span{color:#94857a;font-size:9px}
+.account-lookup-status{display:inline-flex;align-items:center;justify-content:center;max-width:130px;padding:6px 9px;border-radius:30px;background:#f6f0e8;color:#76583e;font-size:9px;font-weight:700;text-transform:capitalize;text-align:center}
+.account-lookup-status.status-delivered,.account-lookup-status.status-completed{background:#edf5ed;color:#46754d}
+.account-lookup-status.status-cancelled,.account-lookup-status.status-failed{background:#fbefed;color:#a34e42}
+.account-lookup-empty{display:flex;flex-direction:column;align-items:center;gap:7px;margin:20px 0;padding:24px 16px;border:1px dashed #e5d8cc;border-radius:7px;background:#fcf9f5;text-align:center}
+.account-lookup-empty>span{color:#a4876b;font-size:23px}
+.account-lookup-empty b{color:#53392a;font:500 17px 'Playfair Display',serif}
+.account-lookup-empty p{max-width:280px;margin:0;color:#8a7b70;font-size:10px;line-height:1.6}
+.account-lookup-secondary{width:100%;min-height:42px;margin-top:18px;border:1px solid #d9c9ba;border-radius:5px;background:#fff;color:#684b39;font-size:10px;font-weight:700;cursor:pointer}
+.account-lookup-secondary:hover{background:#faf5ef}
+.account-lookup-footer{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1240px;margin:32px auto 0;padding-top:14px;border-top:1px solid #e8ded5}
+.account-lookup-footer a,.account-lookup-footer span{color:#88786d;font-size:9px;text-decoration:none}
+@media(max-width:760px){
+ .account-lookup-page{padding:15px 16px 14px}
+ .account-lookup-header{margin-bottom:18px;padding-bottom:13px}
+ .account-lookup-header .account-logo{font-size:30px}
+ .account-lookup-layout{grid-template-columns:1fr;gap:16px;align-items:start}
+ .account-lookup-intro{padding:5px 2px 0}
+ .account-lookup-kicker{margin-bottom:9px;font-size:8px}
+ .account-lookup-intro h1{margin-bottom:8px;font-size:35px;letter-spacing:-.8px}
+ .account-lookup-intro>p{font-size:11px;line-height:1.6}
+ .account-lookup-points{display:none}
+ .account-lookup-footnote{display:none}
+ .account-lookup-card{max-width:none;justify-self:stretch;padding:22px 18px}
+ .account-lookup-card h2{font-size:26px}
+ .account-lookup-footer{margin-top:22px;gap:8px}
+ .account-lookup-footer a,.account-lookup-footer span{font-size:8px}
+ .account-lookup-order{align-items:flex-start}
+}
+@media(max-width:380px){
+ .account-lookup-header .account-logo{font-size:27px}
+ .account-lookup-intro h1{font-size:31px}
+ .account-lookup-card{padding:19px 15px}
+ .account-lookup-footer{flex-wrap:wrap}
+}
