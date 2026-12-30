@@ -1152,3 +1152,49 @@
  .account-lookup-card{padding:19px 15px}
  .account-lookup-footer{flex-wrap:wrap}
 }
+
+
+/* Refined mobile-first behaviour for NIRAV order lookup */
+@media(max-width:760px){
+ .account-lookup-page{min-height:100svh;padding:
+  max(12px,env(safe-area-inset-top))
+  max(14px,env(safe-area-inset-right))
+  max(14px,env(safe-area-inset-bottom))
+  max(14px,env(safe-area-inset-left))}
+ .account-lookup-header{margin-bottom:16px;min-height:54px}
+ .account-lookup-layout{display:flex;flex-direction:column;gap:15px;width:100%;max-width:520px}
+ .account-lookup-card{order:1;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:22px 18px;border-radius:10px;box-shadow:0 10px 30px rgba(61,37,23,.055)}
+ .account-lookup-intro{order:2;width:100%;padding:7px 4px 0}
+ .account-lookup-intro h1{max-width:430px;font-size:clamp(31px,8.5vw,40px);line-height:1.08}
+ .account-lookup-intro>p{max-width:520px;font-size:11px;line-height:1.65}
+ .account-lookup-points{display:none}
+ .account-lookup-footnote{display:none}
+ .account-phone-label{font-size:11px}
+ .account-phone-input{min-height:50px}
+ .account-phone-input input{height:50px;font-size:16px}
+ .account-phone-input>span{padding:0 14px;font-size:13px}
+ .account-turnstile{width:100%;max-width:100%;min-height:66px;overflow:hidden;transform:none}
+ .account-lookup-submit{min-height:50px;font-size:12px}
+ .account-lookup-privacy{font-size:9px;line-height:1.6}
+ .account-lookup-footer{max-width:520px;margin-top:20px;padding-top:12px}
+}
+@media(max-width:420px){
+ .account-lookup-page{padding-left:12px;padding-right:12px}
+ .account-lookup-header .account-logo{font-size:27px;line-height:1}
+ .account-continue-link{font-size:9px}
+ .account-lookup-card{padding:20px 15px}
+ .account-lookup-card h2{font-size:25px}
+ .account-lookup-card-copy{font-size:10px}
+ .account-turnstile{transform:scale(.91);transform-origin:left top;width:110%;min-height:62px}
+ .account-lookup-order{padding:12px 10px}
+ .account-lookup-order>div>strong{font-size:12px}
+ .account-lookup-status{max-width:112px;padding:6px 8px;font-size:8px}
+ .account-lookup-footer{display:grid;grid-template-columns:1fr auto;row-gap:8px}
+ .account-lookup-footer span{grid-column:1/-1;grid-row:2}
+ .account-lookup-footer a:last-child{grid-column:2;grid-row:1}
+}
+@media(max-width:350px){
+ .account-turnstile{transform:scale(.82);width:122%;min-height:56px}
+ .account-lookup-intro h1{font-size:30px}
+ .account-lookup-card{padding:18px 13px}
+}
