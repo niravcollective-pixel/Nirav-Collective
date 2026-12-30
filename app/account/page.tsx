@@ -34,7 +34,10 @@ function normalizePhone(value:string){
 // are disabled in Supabase Auth.
 function phoneLoginEmail(phone:string){
  const digits=phone.replace(/\D/g,"");
- return "customer-"+digits+"@accounts.niravcollective.in";
+ // Private Supabase Auth identifier only. Customers never enter this address.
+ // The provider's email confirmation must be OFF, so Supabase creates the
+ // password account immediately and sends no verification email.
+ return "nirav-customer-"+digits+"@gmail.com";
 }
 function prettyStatus(value:string){return String(value||"pending").replace(/[_-]/g," ").replace(/\b\w/g,c=>c.toUpperCase());}
 
