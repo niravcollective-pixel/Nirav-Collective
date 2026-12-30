@@ -67,12 +67,53 @@ export default function AdminPage(){
  const clearProductImageDraft=()=>{imagePreviewUrls.forEach(url=>{if(url?.startsWith("blob:"))URL.revokeObjectURL(url)});setImageFiles([null,null,null,null]);setImagePreviewUrls(["","","",""])};
  const chooseProductImage=(slot:number,file?:File)=>{if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)){setError("Please choose a JPG, PNG or WEBP image.");return;}if(file.size>5*1024*1024){setError("Each product image must be 5 MB or smaller.");return;}setError("");setImageFiles(prev=>{const next=[...prev];next[slot]=file;return next});setImagePreviewUrls(prev=>{const next=[...prev];if(next[slot]?.startsWith("blob:"))URL.revokeObjectURL(next[slot]);next[slot]=URL.createObjectURL(file);return next})};
  const removeProductImage=(slot:number)=>{setEdit((v:any)=>{if(!v)return v;const images=[...(v.images||[])];images[slot]="";return {...v,images,image_url:images.find(Boolean)||""}});setImageFiles(prev=>{const next=[...prev];next[slot]=null;return next});setImagePreviewUrls(prev=>{const next=[...prev];if(next[slot]?.startsWith("blob:"))URL.revokeObjectURL(next[slot]);next[slot]="";return next})};
- const open=(k:"product"|"category"|"section"|"review"|"customer",item?:any)=>{clearProductImageDraft();setKind(k as any);if(k==="review"){setEdit(item?{...item}:{id:"",customer_name:"",customer_photo_url:"",rating:5,review_text:"",product_name:"",product_image_url:"",is_verified:false,is_active:true,sort_order:reviews.length});return;}if(k==="customer"){setEdit(item?{...item}:{id:"",full_name:"",phone:"",phone_normalized:"",email:"",city:"",address:""});return;}const currentImages=(item?.images||[]).filter(Boolean);const images=currentImages.length?currentImages:(item?.image_url?[item.image_url]:[]);const detected=analyseProductAttributes(item?.name||"",item?.description||"");const savedMaterials=Array.isArray(item?.materials)&&item.materials.length?item.materials:(item?.material?[item.material]:detected.materials);const savedOccasions=Array.isArray(item?.occasions)&&item.occasions.length?item.occasions:(item?.occasion?[item.occasion]:detected.occasions);setEdit(item?{...item,images:images.slice(0,4),materials:savedMaterials,occasions:savedOccasions,material_filter_enabled:item.material_filter_enabled!==false,occasion_filter_enabled:item.occasion_filter_enabled!==false,_materialsManual:Boolean((item.materials||[]).length||item.material),_occasionsManual:Boolean((item.occasions||[]).length||item.occasion),track_inventory:Boolean(item.track_inventory),inventory_quantity:Number(item.inventory_quantity||0)}:{id:"",name:"",slug:"",category:categories[0]?.name||"Necklaces",price:0,compare_at_price:null,image_url:"",images:[],description:"",materials:[],occasions:[],material_filter_enabled:true,occasion_filter_enabled:true,_materialsManual:false,_occasionsManual:false,is_active:true,is_featured:false,sort_order:products.length,track_inventory:true,inventory_quantity:0,title:"",subtitle:"",section_key:"new-section",button_text:"Shop now",button_url:"/products"})};
+ const open=(k:"product"|"category"|"section"|"review"|"customer",item?:any)=>{clearProductImageDraft();setKind(k as any);if(k==="review"){setEdit(item?{...item}:{id:"",customer_name:"",customer_photo_url:"",rating:5,review_text:"",product_name:"",product_image_url:"",is_verified:false,is_active:true,sort_order:reviews.length});return;}if(k==="customer"){setEdit(item?{...item}:{id:"",full_name:"",phone:"",phone_normalized:"",email:"",city:"",address:""});return;}const currentImages=(item?.images||[]).filter(Boolean);const images=currentImages.length?currentImages:(item?.image_url?[item.image_url]:[]);const detected=analyseProductAttributes(item?.name||"",item?.description||"");const savedMaterials=Array.isArray(item?.materials)&&item.materials.length?item.materials:(item?.material?[item.material]:detected.materials);const savedOccasions=Array.isArray(item?.occasions)&&item.occasions.length?item.occasions:(item?.occasion?[item.occasion]:detected.occasions);setEdit(item?{...item,images:images.slice(0,4),materials:savedMaterials,occasions:savedOccasions,material_filter_enabled:item.material_filter_enabled!==false,occasion_filter_enabled:item.occasion_filter_enabled!==false,_materialsManual:Boolean((item.materials||[]).length||item.material),_occasionsManual:Boolean((item.occasions||[]).length||item.occasion),track_inventory:Boolean(item.track_inventory),inventory_quantity:Number(item.inventory_quantity||0)}:{id:"",name:"",slug:"",category:categories[0]?.name||"Necklaces",price:0,compare_at_price:null,image_url:"",images:[],description:"",materials:[],occasions:[],material_filter_enabled:true,occasion_filter_enabled:true,_materialsManual:false,_occasionsManual:false,is_active:true,is_featured:false,sort_order:products.reduce((max,p)=>Math.max(max,Number(p.sort_order)||0),-1)+1,track_inventory:true,inventory_quantity:0})};
  const updateProductText=(field:"name"|"description",value:string)=>setEdit((current:any)=>{if(!current)return current;const next={...current,[field]:value};if(field==="name")next.slug=slugify(value);const detected=analyseProductAttributes(next.name||"",next.description||"");if(!next._materialsManual)next.materials=detected.materials;if(!next._occasionsManual)next.occasions=detected.occasions;return next;});
  const toggleProductAttribute=(field:"materials"|"occasions",value:string)=>setEdit((current:any)=>{if(!current)return current;const values=Array.isArray(current[field])?current[field] as string[]:[];return {...current,[field]:values.includes(value)?values.filter((item:string)=>item!==value):[...values,value],[field==="materials"?"_materialsManual":"_occasionsManual"]:true};});
  const openSlide=(slot:number,item?:Section)=>{clearProductImageDraft();const sectionKey=`slide-${slot}`;const existing=item||sections.find(s=>s.section_key===sectionKey);setKind("section");setError("");setMsg("");setEdit(existing?{...existing}:{id:"",section_key:sectionKey,title:"",subtitle:"",category:["Necklaces","Necklaces","New Arrivals","Rings","Bracelets","New Arrivals"][slot-1]||"",image_url:"",button_text:"Shop now",button_url:"/products",is_active:true,sort_order:100+slot});};
  const save=async(e:any)=>{e.preventDefault();if(!supabase||!edit)return;setBusy(true);setError("");setMsg("");try{const table=kind==="product"?"products":kind==="category"?"categories":kind==="section"?"homepage_sections":kind==="review"?"customer_reviews":"customer_contacts";let row:any={...edit};delete row.id;
- if(kind==="product"){const finalImages=Array.from({length:4},(_,i)=>String(edit.images?.[i]||""));for(let i=0;i<4;i++){if(imageFiles[i])finalImages[i]=await upload(imageFiles[i] as File);}row.images=finalImages.filter(Boolean);row.image_url=row.images[0]||"";if(!row.image_url)throw new Error("Add at least one product image before saving.");row.track_inventory=Boolean(edit.track_inventory);row.inventory_quantity=row.track_inventory?Math.max(0,Math.floor(Number(edit.inventory_quantity||0))):0;if(!Number.isSafeInteger(row.inventory_quantity))throw new Error("Enter a valid whole-number stock quantity.");row.materials=Array.from(new Set((Array.isArray(edit.materials)?edit.materials:[]).map((value:string)=>String(value).trim()).filter(Boolean)));row.occasions=Array.from(new Set((Array.isArray(edit.occasions)?edit.occasions:[]).map((value:string)=>String(value).trim()).filter(Boolean)));row.material=row.materials[0]||"";row.occasion=row.occasions[0]||"";row.material_filter_enabled=Boolean(edit.material_filter_enabled);row.occasion_filter_enabled=Boolean(edit.occasion_filter_enabled);delete row._materialsManual;delete row._occasionsManual;}
+ if(kind==="product"){
+  const finalImages=Array.from({length:4},(_,i)=>String(edit.images?.[i]||""));
+  for(let i=0;i<4;i++){if(imageFiles[i])finalImages[i]=await upload(imageFiles[i] as File);}
+  const savedImages=finalImages.filter(Boolean);
+  const imageUrl=savedImages[0]||"";
+  if(!imageUrl)throw new Error("Add at least one product image before saving.");
+  const materials=Array.from(new Set((Array.isArray(edit.materials)?edit.materials:[]).map((value:string)=>String(value).trim()).filter(Boolean)));
+  const occasions=Array.from(new Set((Array.isArray(edit.occasions)?edit.occasions:[]).map((value:string)=>String(value).trim()).filter(Boolean)));
+  const trackInventory=Boolean(edit.track_inventory);
+  const inventoryQuantity=trackInventory?Math.max(0,Math.floor(Number(edit.inventory_quantity||0))):0;
+  if(!Number.isSafeInteger(inventoryQuantity))throw new Error("Enter a valid whole-number stock quantity.");
+  const productName=String(edit.name||"").trim();
+  if(!productName)throw new Error("Enter a product name.");
+  const productPrice=Number(edit.price);
+  if(!Number.isFinite(productPrice)||productPrice<0)throw new Error("Enter a valid selling price.");
+  const compareAtPrice=edit.compare_at_price===null||edit.compare_at_price===""||edit.compare_at_price===undefined?null:Number(edit.compare_at_price);
+  if(compareAtPrice!==null&&(!Number.isFinite(compareAtPrice)||compareAtPrice<productPrice))throw new Error("Compare-at price must be greater than or equal to the selling price.");
+  // Explicit allowlist: never send shared homepage-banner fields (button_text,
+  // button_url, title, subtitle, section_key) to the products table.
+  row={
+   name:productName,
+   slug:slugify(edit.slug||productName),
+   category:String(edit.category||""),
+   price:productPrice,
+   compare_at_price:compareAtPrice,
+   image_url:imageUrl,
+   images:savedImages,
+   description:String(edit.description||""),
+   material:materials[0]||"",
+   occasion:occasions[0]||"",
+   materials,
+   occasions,
+   material_filter_enabled:Boolean(edit.material_filter_enabled),
+   occasion_filter_enabled:Boolean(edit.occasion_filter_enabled),
+   is_active:Boolean(edit.is_active),
+   is_featured:Boolean(edit.is_featured),
+   sort_order:Number.isFinite(Number(edit.sort_order))?Number(edit.sort_order):products.length,
+   track_inventory:trackInventory,
+   inventory_quantity:inventoryQuantity,
+   updated_at:new Date().toISOString()
+  };
+ }
  if(kind==="product"||kind==="category")row.slug=slugify(edit.slug||edit.name);
  if(kind==="section"){row={section_key:edit.section_key,title:edit.title||"",subtitle:edit.subtitle||"",category:edit.category||"",image_url:edit.image_url||"",button_text:edit.button_text||"",button_url:edit.button_url||"/products",is_active:Boolean(edit.is_active),sort_order:Number(edit.sort_order??100)};}
  if(kind==="review"){if(!edit.customer_name?.trim()||!edit.review_text?.trim())throw new Error("Enter a customer name and review text.");row={customer_name:edit.customer_name.trim(),customer_photo_url:edit.customer_photo_url||"",rating:Number(edit.rating||5),review_text:edit.review_text.trim(),product_name:edit.product_name||"",product_image_url:edit.product_image_url||"",is_verified:Boolean(edit.is_verified),is_active:Boolean(edit.is_active),sort_order:Number(edit.sort_order??reviews.length)};}
