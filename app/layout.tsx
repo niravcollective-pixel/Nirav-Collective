@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import BackNavigation from "./back-navigation";
 
 export const metadata: Metadata = {
   title: "NIRAV | Wear Your Worth",
@@ -8,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}<BackNavigation /></body></html>;
+  return <html lang="en"><body>{children}</body></html>;
 }
