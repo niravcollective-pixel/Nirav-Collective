@@ -1020,3 +1020,48 @@
 .product-attribute-option input:disabled{cursor:not-allowed;opacity:.45}
 .product-attribute-option:has(input:checked){border-color:#b89b83;background:#f8f0e8}
 @media(max-width:600px){.product-attribute-checklist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* NIRAV phone-verified customer account and guest order history */
+.account-page>section.account-history-panel{width:min(760px,100%);padding:30px}
+.account-captcha-wrap{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:5px;background:#fffdfa}
+.account-captcha-wrap>span{font-size:10px;font-weight:700;color:#604b3f}
+.account-setup-notice{padding:12px 14px;border:1px solid #e9d9bd;border-radius:5px;background:#fff8eb;color:#76552b;font-size:11px;line-height:1.6}
+.account-security-note{font-size:10px!important;color:#8a7a70!important;margin-top:16px}
+.account-history-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.account-history-heading p{font-size:11px;color:#77665c}
+.account-signout{border:1px solid #e4d7cd;background:#fff;border-radius:4px;padding:8px 12px;color:#5b3b2c;font-size:11px}
+.account-customer-card{display:flex;align-items:center;gap:15px;padding:17px;margin:20px 0 24px;border:1px solid #eadfd6;border-radius:7px;background:#fcf8f4}
+.account-customer-avatar{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:50%;background:#482015;color:#fff;font:500 20px 'Playfair Display',serif}
+.account-customer-card>div:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.account-customer-card strong{font:500 17px 'Playfair Display',serif;color:#482015}
+.account-customer-card span{font-size:10px;color:#78685e;overflow-wrap:anywhere}
+.account-orders-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.account-orders-heading h2{margin:0;font:500 21px 'Playfair Display',serif;color:#482015}
+.account-orders-heading>span{font-size:10px;color:#806d60}
+.account-orders-list{display:flex;flex-direction:column;gap:12px}
+.account-order-card{padding:17px;border:1px solid #e9dfd6;border-radius:7px;background:#fff}
+.account-order-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.account-order-top>div{display:flex;flex-direction:column;gap:4px}
+.account-order-top small{font-size:8px;letter-spacing:1.2px;color:#967c68}
+.account-order-top>div>strong{font-size:13px;color:#482015}
+.account-order-top>div>span{font-size:9px;color:#8a7b72}
+.account-order-total{font:600 15px 'DM Sans',sans-serif;color:#482015}
+.account-order-statuses{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0;padding:10px 0;border-top:1px solid #f0e8e1;border-bottom:1px solid #f0e8e1}
+.account-order-statuses span{padding:5px 8px;border-radius:4px;background:#f8f2ec;color:#76655a;font-size:9px;text-transform:capitalize}
+.account-order-statuses b{color:#482015}
+.account-order-items{display:flex;flex-direction:column;gap:7px}
+.account-order-items>div{display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#5e4d43}
+.account-order-items b{white-space:nowrap;color:#482015}
+.account-order-address{margin:11px 0 0;font-size:9px;line-height:1.6;color:#806f63}
+.account-no-orders{text-align:center;padding:25px 15px;background:#fcf8f4;border-radius:7px}
+.account-no-orders h3{margin:0 0 7px;font:500 19px 'Playfair Display',serif;color:#482015}
+.account-no-orders p{font-size:11px;color:#77665c;margin:0 0 16px}
+.account-history-panel form{margin-top:22px}
+@media(max-width:640px){
+ .account-page>section.account-history-panel{padding:22px 17px}
+ .account-history-heading{flex-direction:column}
+ .account-order-top{gap:7px}
+ .account-order-total{font-size:13px}
+ .account-customer-card{align-items:flex-start}
+}
