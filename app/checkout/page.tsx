@@ -30,7 +30,7 @@ export default function CheckoutPage(){
  const [gatewayScriptReady,setGatewayScriptReady]=useState(false);
  const [gatewayStatus,setGatewayStatus]=useState("Checking secure payment availability…");
 
- useEffect(()=>{try{setItems(JSON.parse(localStorage.getItem("nirav-cart")||"[]"))}catch{setItems([])}},[]);
+ useEffect(()=>{try{setItems(JSON.parse(localStorage.getItem("nirav-cart")||"[]"))}catch{setItems([])};let active=true;const supabase=createClient();supabase.auth.getUser().then(async({data})=>{if(!active||!data.user)return;const {data:profile}=await supabase.from("customer_profiles").select("full_name,phone,address,pincode").eq("user_id",data.user.id).maybeSingle();if(!active||!profile)return;setName(profile.full_name||"");setPhone(profile.phone||data.user.phone||"");setAddress(profile.address||"");setCity(profile.pincode||"");}).catch(()=>{});return()=>{active=false}},[]);
  useEffect(()=>{
   let active=true;
   fetch("/api/razorpay",{cache:"no-store"})
@@ -59,7 +59,11 @@ export default function CheckoutPage(){
   if(!gatewayConfigured||!gatewayScriptReady||!window.Razorpay){setError("Razorpay is not configured yet. Please try again after the store completes payment setup.");return;}
   setBusy(true);setError("");
   try{
-   const response=await fetch("/api/razorpay",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+   const client=createClient();
+   const {data:sessionData}=await client.auth.getSession();
+   const requestHeaders:Record<string,string>={"Content-Type":"application/json"};
+   if(sessionData.session?.access_token)requestHeaders.Authorization="Bearer "+sessionData.session.access_token;
+   const response=await fetch("/api/razorpay",{method:"POST",headers:requestHeaders,body:JSON.stringify({
     action:"create",
     existing_order_id:pendingOrder?.order_id||null,
     customer:{name,phone,email,address,city},
