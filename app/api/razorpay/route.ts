@@ -33,7 +33,7 @@ async function readOrder(orderId:string,razorpayOrderId?:string){
 }
 async function resolveCustomerUserId(request:Request):Promise<string|null>{
  const authorization=request.headers.get("authorization")||"";
- const token=authorization.match(/^Bearer\\s+(.+)$/i)?.[1];
+ const token=authorization.match(/^Bearer\s+(.+)$/i)?.[1];
  if(!token)return null;
  if(!supabasePublicKey)throw new Error("Supabase publishable key is missing; please sign in again.");
  const response=await fetch(supabaseUrl+"/auth/v1/user",{
