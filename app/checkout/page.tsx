@@ -115,7 +115,12 @@ export default function CheckoutPage(){
  }
 
  return <main className="checkout-page">
-  <header><Link href="/" className="account-logo">NIRAV<small>Wear your worth</small></Link><Link href="/">Continue shopping</Link></header>
+  <header>
+   <Link href="/" className="account-logo">NIRAV<small>Wear your worth</small></Link>
+   {step==="payment"
+    ?<button type="button" className="checkout-nav-action" onClick={()=>{setError("");setStep("details");window.scrollTo({top:0,behavior:"smooth"})}} disabled={busy}>← Back to details</button>
+    :<Link href="/products" className="checkout-nav-action">← Continue shopping</Link>}
+  </header>
   <div className="checkout-page-heading"><p className="eyebrow">NIRAV COLLECTIVE</p><h1>Secure checkout</h1><div className="checkout-stepper">
    <div className={step==="details"?"active":step==="payment"||step==="success"?"complete":""}><span>1</span><b>Details</b></div><i/><div className={step==="payment"?"active":step==="success"?"complete":""}><span>2</span><b>Payment</b></div><i/><div className={step==="success"?"active":""}><span>3</span><b>Confirmation</b></div>
   </div></div>
@@ -152,7 +157,6 @@ export default function CheckoutPage(){
      </div>
      {error&&<div className="admin-error">{error}</div>}
      <div className="checkout-payment-actions">
-      <button type="button" className="checkout-back-button" onClick={()=>{setError("");setStep("details")}} disabled={busy}>← Edit details</button>
       <button type="button" className="button button-dark checkout-pay-button" onClick={startPayment} disabled={busy||!gatewayConfigured||!gatewayScriptReady}>
        {busy?"Preparing secure payment…":gatewayConfigured&&gatewayScriptReady?"Pay securely "+formatINR(total):"Razorpay setup pending"}
       </button>
