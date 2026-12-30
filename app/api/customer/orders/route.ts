@@ -90,7 +90,7 @@ export async function POST(request:NextRequest){
    limit:"10"
   });
   const contacts=await database("/rest/v1/customer_contacts?"+contactsParams.toString());
-  const contactIds=Array.isArray(contacts)?[...new Set(contacts.map((item:any)=>String(item.id)).filter(Boolean))]:[];
+  const contactIds=Array.isArray(contacts)?Array.from(new Set(contacts.map((item:any)=>String(item.id)).filter(Boolean))):[];
 
   let orderRows:any[]=[];
   if(contactIds.length){
