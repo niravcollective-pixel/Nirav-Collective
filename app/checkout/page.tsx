@@ -167,7 +167,7 @@ export default function CheckoutPage(){
    <aside className="checkout-order-card"><div className="checkout-order-card-heading"><h2>Order summary</h2><span>{items.length} item{items.length===1?"":"s"}</span></div>
     {items.map(x=><div className="checkout-line" key={x.product.id}><span>{x.product.name} × {x.quantity}</span><b>{formatINR(x.product.price*x.quantity)}</b></div>)}
     <div className="checkout-total"><b>Total payable</b><strong>{formatINR(total)}</strong></div>
-    <div className="checkout-order-secure"> <span>♢</span><p><b>Safe & secure checkout</b><small>Payment confirmation is verified before your order is marked Paid.</small></p></div>
+    <div className="checkout-order-secure"><span className="checkout-order-secure-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2 19 6v5.2c0 4.6-2.9 7.7-7 9.6-4.1-1.9-7-5-7-9.6V6l7-2.8Z" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round"/><path d="m9 12.1 2 2 4-4.2" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"/></svg></span><p><b>Safe & secure payment</b><small>Payments are completed through Razorpay. Your card and UPI details are not stored by NIRAV.</small></p></div>
    </aside>
   </div>}
  </main>;
