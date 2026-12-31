@@ -1398,7 +1398,7 @@ footer.nirav-site-footer{display:grid;grid-template-columns:1.45fr repeat(3,minm
 .detail-payment-heading small{font-size:9px;color:#8b7a70}
 .detail-payment-logos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0 10px}
 .payment-logo{min-height:36px;min-width:62px;padding:6px 9px;border:1px solid #eee8e2;border-radius:4px;display:inline-flex;justify-content:center;align-items:center;background:#fff;color:#272727;font:600 11px Arial,sans-serif;white-space:nowrap}
-.google-pay b{color:#4285f4;font-size:15px;margin-right:3px}
+.payment-logo.google-pay{min-width:64px;padding:5px 8px}.google-pay img{display:block;width:52px;height:auto;max-height:22px;object-fit:contain}
 .amazon-pay{font-weight:700;color:#202a35;letter-spacing:-.5px}.amazon-pay span{color:#e19b28;margin-left:2px}.amazon-pay sup{color:#9b806b;font-size:8px}
 .payment-logo.visa{font:900 16px Arial,sans-serif;font-style:italic;color:#193c83}
 .payment-logo.mastercard{gap:0;font-size:8px;position:relative}

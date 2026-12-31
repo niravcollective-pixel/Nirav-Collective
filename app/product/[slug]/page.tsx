@@ -145,7 +145,7 @@ export default function ProductDetailPage(){
     <section className="detail-payment-strip" aria-label="Secure payment methods">
      <div className="detail-payment-heading"><ShieldCheck size={18}/><div><b>Guarantee safe & secure checkout</b><small>Payments processed securely by Razorpay</small></div></div>
      <div className="detail-payment-logos">
-      <span className="payment-logo google-pay"><b>G</b> Pay</span>
+      <span className="payment-logo google-pay"><img src="/images/google-pay.webp" alt="Google Pay" loading="lazy"/></span>
       <span className="payment-logo amazon-pay">amazon<span>pay</span><sup>*</sup></span>
       <span className="payment-logo visa">VISA</span>
       <span className="payment-logo mastercard"><i></i><i></i><b>mastercard</b></span>
