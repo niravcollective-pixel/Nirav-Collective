@@ -1370,3 +1370,80 @@
  .detail-continue-link{font-size:11px;min-height:32px}
  .detail-breadcrumb{padding-top:10px}
 }
+
+/* Shared NIRAV storefront footer */
+footer.nirav-site-footer{display:grid;grid-template-columns:1.45fr repeat(3,minmax(110px,1fr)) 1.35fr;gap:28px;background:#fffdfa;padding:42px 5.5% 18px;border-top:1px solid #eee5dd;color:#38251d}
+.nirav-site-footer .nirav-footer-brand{display:inline-flex;align-items:flex-start;margin-bottom:12px}
+.nirav-site-footer .footer-brand p,.nirav-site-footer .footer-contact p{font-size:11px;line-height:1.7;color:#76665d;max-width:230px}
+.nirav-site-footer .footer-brand>a:last-child,.nirav-site-footer .footer-contact>a{display:flex;align-items:center;gap:8px;font-size:11px;margin-top:12px;color:#4b2b1e}
+.nirav-site-footer .footer-col,.nirav-site-footer .footer-contact{display:flex;flex-direction:column;gap:9px;font-size:11px}
+.nirav-site-footer .footer-col h3,.nirav-site-footer .footer-contact h3{font:600 14px 'Playfair Display',serif;margin:0 0 4px;color:#45271d}
+.nirav-site-footer .footer-col a{color:#67564d}
+.nirav-site-footer .footer-col a:hover,.nirav-site-footer .footer-brand>a:last-child:hover,.nirav-site-footer .footer-contact>a:hover{text-decoration:underline;color:#4b2b1e}
+.nirav-site-footer .footer-bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:15px;margin-top:7px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10px;color:#82746b}
+.nirav-site-footer .admin-mini-link{color:#8b786e}
+.detail-navigation-row{max-width:1160px;margin:0 auto;padding:13px 5% 0}
+.detail-continue-link{display:inline-flex;align-items:center;gap:7px;color:#6f5143;font-size:11px;border:1px solid #e8ddd4;border-radius:30px;padding:9px 14px;background:#fff}
+.detail-rating-summary{display:inline-flex;align-items:center;gap:7px;margin:-7px 0 15px;color:#6b5143;font-size:12px}
+.detail-rating-summary span,.detail-review-stars,.detail-review-total span{color:#b78a42;letter-spacing:2px}
+.detail-rating-summary small{color:#8b7b70}
+.detail-stock-status{font-size:11px;color:#537448;margin-top:12px}
+.detail-stock-status.sold-out{color:#9b4c3e}
+.detail-stock-message{font-size:11px;color:#9b4c3e;line-height:1.5;margin:12px 0}
+.detail-stock-message a{display:inline-block;text-decoration:underline;margin-left:4px}
+.detail-payment-strip{margin-top:24px;padding:17px 16px;border:1px solid #eee5dc;border-radius:6px;background:#fff}
+.detail-payment-heading{display:flex;align-items:center;gap:10px;color:#4b2b1e}
+.detail-payment-heading>div{display:flex;flex-direction:column;gap:3px}
+.detail-payment-heading b{font-size:11px}
+.detail-payment-heading small{font-size:9px;color:#8b7a70}
+.detail-payment-logos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0 10px}
+.payment-logo{min-height:36px;min-width:62px;padding:6px 9px;border:1px solid #eee8e2;border-radius:4px;display:inline-flex;justify-content:center;align-items:center;background:#fff;color:#272727;font:600 11px Arial,sans-serif;white-space:nowrap}
+.google-pay b{color:#4285f4;font-size:15px;margin-right:3px}
+.amazon-pay{font-weight:700;color:#202a35;letter-spacing:-.5px}.amazon-pay span{color:#e19b28;margin-left:2px}.amazon-pay sup{color:#9b806b;font-size:8px}
+.payment-logo.visa{font:900 16px Arial,sans-serif;font-style:italic;color:#193c83}
+.payment-logo.mastercard{gap:0;font-size:8px;position:relative}
+.payment-logo.mastercard i{width:17px;height:17px;border-radius:50%;display:block;background:#e94135;opacity:.9}
+.payment-logo.mastercard i+i{background:#f1a12e;margin-left:-7px}
+.payment-logo.mastercard b{font-size:7px;margin-left:4px}
+.payment-logo.upi{font-weight:800;color:#4a4f91}
+.detail-payment-note{display:block;font-size:9px;line-height:1.5;color:#918176}
+.detail-related-section,.detail-reviews-section{max-width:1160px;margin:0 auto;padding:48px 5%}
+.detail-related-section{border-top:1px solid #eee6df}
+.detail-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.detail-section-heading h2{font:400 clamp(27px,3vw,36px) 'Playfair Display',serif;color:#38251d;margin:4px 0 0}
+.detail-section-heading>.eyebrow,.detail-section-heading .eyebrow{margin:0;color:#9a8272}
+.detail-section-heading>a{display:flex;align-items:center;gap:7px;font-size:11px;color:#6d5143}
+.detail-section-heading>a svg{transform:rotate(180deg)}
+.detail-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.detail-related-card{min-width:0}
+.detail-related-image{display:block;aspect-ratio:1/1.08;overflow:hidden;background:#f5f0eb}
+.detail-related-image img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.detail-related-card:hover .detail-related-image img{transform:scale(1.04)}
+.detail-related-card>div{display:flex;flex-direction:column;gap:6px;padding:11px 2px}
+.detail-related-card small{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#988276}
+.detail-related-name{font:400 15px/1.35 'Playfair Display',serif;color:#3d271e}
+.detail-related-card>div>b{font-size:12px;color:#4b2b1e}
+.detail-empty-related{font-size:12px;color:#827268}
+.detail-empty-related a{text-decoration:underline}
+.detail-reviews-section{border-top:1px solid #eee6df}
+.detail-review-total{display:flex;align-items:center;gap:7px;font-size:12px}
+.detail-review-total small{font-size:10px;color:#87786e}
+.detail-admin-review-link{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f8f3ee;border:1px solid #eee3da;padding:12px 14px;margin-bottom:20px;border-radius:4px}
+.detail-admin-review-link span{font-size:10px;color:#826f63}
+.detail-admin-review-link a{font-size:10px;color:#4b2b1e;text-decoration:underline}
+.detail-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.detail-review-card{padding:18px;border:1px solid #eee6df;border-radius:5px;background:#fff}
+.detail-review-top{display:flex;align-items:center;gap:10px}
+.detail-review-top img,.detail-review-initial{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#f2e9e1}
+.detail-review-initial{display:grid;place-items:center;font:600 15px 'Playfair Display',serif;color:#634331}
+.detail-review-top>div{display:flex;flex-direction:column;gap:3px}
+.detail-review-top b{font-size:11px;color:#39261e}
+.detail-review-top small{font-size:9px;color:#95857a}
+.detail-review-stars{font-size:12px;margin:12px 0 7px}
+.detail-review-card>p{font-size:12px;line-height:1.7;color:#716259;margin:0}
+.detail-no-reviews{padding:28px 15px;border:1px dashed #ded2c8;text-align:center;background:#fff}
+.detail-no-reviews>span{color:#b78a42;letter-spacing:3px}
+.detail-no-reviews p{font-size:12px;color:#827268}
+.detail-no-reviews a{font-size:11px;color:#4b2b1e;text-decoration:underline}
+@media(max-width:900px){footer.nirav-site-footer{grid-template-columns:1.3fr repeat(2,minmax(110px,1fr));gap:23px}.nirav-site-footer .footer-contact{grid-column:2}}
+@media(max-width:640px){footer.nirav-site-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 16px;padding:30px 5% 16px}.nirav-site-footer .footer-brand{grid-column:1/-1}.nirav-site-footer .footer-contact{grid-column:auto}.nirav-site-footer .footer-bottom{flex-wrap:wrap;line-height:1.5}.detail-navigation-row{padding:10px 5% 0}.detail-layout{padding:0 5%;margin-bottom:30px}.detail-section-heading{align-items:flex-start;flex-direction:column}.detail-section-heading>a{margin-top:0}.detail-related-section,.detail-reviews-section{padding:34px 5%}.detail-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}.detail-review-grid{grid-template-columns:1fr}.detail-payment-logos{gap:6px}.payment-logo{min-width:55px;min-height:34px;padding:5px 7px}.detail-admin-review-link{align-items:flex-start;flex-direction:column}.detail-info h1{font-size:32px}}

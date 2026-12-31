@@ -2,8 +2,9 @@
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
 import {createClient} from "@/lib/supabase/client";
-import {Heart,ShoppingBag,Search,UserRound,Menu,ChevronDown,ChevronRight,Grid2X2,List,SlidersHorizontal,X,Instagram} from "lucide-react";
+import {Heart,ShoppingBag,Search,UserRound,Menu,ChevronDown,ChevronRight,Grid2X2,List,SlidersHorizontal,X} from "lucide-react";
 import {formatINR} from "@/lib/store";
+import SiteFooter from "@/app/site-footer";
 
 const photo=(id:string)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=85`;
 const fallback:Product[]=[
@@ -72,7 +73,7 @@ export default function ProductsPage(){
  {filtered.map(p=><article className="shop-product-card" key={p.id}><div className="shop-product-image"><Link href={"/product/"+(p.slug||p.id)}><img src={p.image_url} alt={p.name} loading="lazy"/></Link><button className={wishlist.includes(p.id)?"wish active":"wish"} aria-label="Add to wishlist" onClick={()=>wish(p)}><Heart size={17} fill={wishlist.includes(p.id)?"currentColor":"none"}/></button>{p.track_inventory&&Number(p.inventory_quantity||0)<=0?<span className="shop-stock-badge">Available soon</span>:p.is_featured&&<span className="product-tag">New</span>}</div><div className="shop-product-info"><small>{p.category}</small><h3><Link href={"/product/"+(p.slug||p.id)}>{p.name}</Link></h3><strong>{formatINR(p.price)}</strong>{p.compare_at_price&&<del>{formatINR(p.compare_at_price)}</del>}{p.track_inventory&&Number(p.inventory_quantity||0)<=0?<span className="shop-out-of-stock">Available soon</span>:<button className="shop-add-cart" onClick={()=>add(p)}><ShoppingBag size={15}/> Add to Cart</button>}</div></article>)}
  {filtered.length===0&&<div className="shop-empty"><h3>No jewellery found</h3><p>Try another search or clear your filters.</p><button className="filter-apply" onClick={reset}>Clear Filters</button></div>}
  </div></div>{mobileFilters&&<div className="mobile-filter-overlay" role="presentation" onClick={()=>setMobileFilters(false)}><section className="mobile-filter-drawer" role="dialog" aria-modal="true" aria-label="Filter products" onClick={e=>e.stopPropagation()}><header><div><span className="drawer-kicker">REFINE YOUR SEARCH</span><h2>Filters</h2></div><button className="drawer-close" aria-label="Close filters" onClick={()=>setMobileFilters(false)}><X size={19}/></button></header><FilterPanel/></section></div>}{added&&<p className="shop-feedback">{added} · <Link href="/checkout">View bag</Link></p>}</section>
-  <footer className="shop-footer"><span>© NIRAV · Wear your worth</span><Link href="/">Back to Home</Link><a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={15}/> Instagram</a></footer>
+  <SiteFooter/>
   <style jsx>{`
    .shop-page{background:#fffdfa;color:#321b15;min-height:100vh}.shop-page .site-header{height:78px}.shop-page .brand span{font-family:'Playfair Display',Georgia,serif;font-size:39px;font-weight:600;letter-spacing:-3px;line-height:.85}.shop-page .brand small{font-family:'Playfair Display',Georgia,serif;font-size:12px;font-style:italic;margin-top:7px}
    .shop-hero{min-height:280px;display:grid;grid-template-columns:1fr 1fr;background:#f4e9df}.shop-hero>div:first-child{padding:48px 8% 35px 12%;align-self:center}.shop-hero h1{font:400 clamp(38px,4vw,56px)/1.1 'Playfair Display',Georgia,serif;margin:0 0 12px}.shop-hero h1 em{color:#855d4b}.shop-hero p:not(.eyebrow){font-size:14px;color:#66564d}.shop-breadcrumb{display:flex;align-items:center;gap:10px;margin-top:25px;font-size:12px}.shop-hero-image{min-height:280px;background:linear-gradient(90deg,#f4e9df 0%,transparent 28%),url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=90') center 48%/cover}
