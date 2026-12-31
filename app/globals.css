@@ -1789,3 +1789,65 @@ footer.nirav-site-footer{display:grid;grid-template-columns:1.45fr repeat(3,minm
  .checkout-stepper>i{min-width:8px}
  .checkout-order-secure small{font-size:8px}
 }
+
+
+/* Official Razorpay and UPI marks in checkout */
+.razorpay-official-logo{
+ display:block;
+ width:clamp(88px,10vw,112px);
+ height:auto;
+ max-height:27px;
+ object-fit:contain;
+ object-position:right center;
+ flex:0 0 auto;
+}
+.checkout-payment-methods-artwork{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ width:100%;
+ margin-top:11px;
+ padding:8px 10px 7px;
+ overflow:hidden;
+ border:1px solid #eee7e0;
+ border-radius:7px;
+ background:#fff;
+}
+.checkout-payment-methods-artwork img{
+ display:block;
+ width:100%;
+ max-width:300px;
+ height:auto;
+ object-fit:contain;
+}
+.checkout-payment-methods-artwork p{
+ max-width:330px;
+ margin:0;
+ color:#8a7b70;
+ font:400 9px/1.45 'DM Sans',sans-serif;
+ text-align:center;
+}
+@media(max-width:700px){
+ .razorpay-official-logo{
+  width:clamp(82px,25vw,100px);
+  max-height:25px;
+ }
+ .checkout-payment-methods-artwork{
+  margin-top:10px;
+  padding:7px 9px 8px;
+  gap:5px;
+ }
+ .checkout-payment-methods-artwork img{
+  width:min(100%,280px);
+ }
+ .checkout-payment-methods-artwork p{
+  font-size:8px;
+ }
+}
+@media(max-width:380px){
+ .checkout-payment-option-top{flex-wrap:wrap}
+ .checkout-payment-option-top>div{flex:1 1 calc(100% - 32px)}
+ .checkout-payment-option-top .razorpay-official-logo{margin-left:29px;width:94px}
+}

@@ -148,7 +148,7 @@ export default function CheckoutPage(){
     :<section className="checkout-payment-step">
      <div className="checkout-section-heading"><span>STEP 02</span><h2>Choose payment</h2><p>Review your order and pay securely online.</p></div>
      <div className="checkout-payment-option selected">
-      <div className="checkout-payment-option-top"><span className="checkout-payment-radio">✓</span><div><b>Razorpay secure checkout</b><small>UPI · Credit / debit cards · Netbanking · Wallets</small></div><strong className="razorpay-wordmark">Razorpay</strong></div>
+      <div className="checkout-payment-option-top"><span className="checkout-payment-radio">✓</span><div><b>Razorpay secure checkout</b><small>UPI · Credit / debit cards · Netbanking · Wallets</small></div><img className="razorpay-official-logo" src="/images/razorpay-logo.webp" alt="Razorpay" width="110" height="24"/></div>
       <div className="checkout-payment-divider"/>
       <div className="checkout-payment-trust"><span>⌑</span><div><b>Secure payment processing</b><small>Your payment details are handled by Razorpay. NIRAV does not store your card or UPI credentials.</small></div></div>
      </div>
@@ -168,6 +168,7 @@ export default function CheckoutPage(){
     {items.map(x=><div className="checkout-line" key={x.product.id}><span>{x.product.name} × {x.quantity}</span><b>{formatINR(x.product.price*x.quantity)}</b></div>)}
     <div className="checkout-total"><b>Total payable</b><strong>{formatINR(total)}</strong></div>
     <div className="checkout-order-secure"><span className="checkout-order-secure-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2 19 6v5.2c0 4.6-2.9 7.7-7 9.6-4.1-1.9-7-5-7-9.6V6l7-2.8Z" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round"/><path d="m9 12.1 2 2 4-4.2" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"/></svg></span><p><b>Safe & secure payment</b><small>Payments are completed through Razorpay. Your card and UPI details are not stored by NIRAV.</small></p></div>
+    <div className="checkout-payment-methods-artwork"><img src="/images/upi-payment-methods.webp" alt="UPI, Paytm, Google Pay and PhonePe payment app logos" width="300" height="154"/><p>Payment options are displayed by Razorpay at checkout and may vary by device or bank.</p></div>
    </aside>
   </div>}
  </main>;
