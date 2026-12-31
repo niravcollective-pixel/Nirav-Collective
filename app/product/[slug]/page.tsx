@@ -145,7 +145,15 @@ export default function ProductDetailPage(){
     <section className="detail-payment-strip" aria-label="Secure payment methods">
      <div className="detail-payment-heading"><ShieldCheck size={18}/><div><b>Guarantee safe & secure checkout</b><small>Payments processed securely by Razorpay</small></div></div>
      <div className="detail-payment-logos">
-      <span className="payment-logo google-pay"><img src="/images/google-pay.webp" alt="Google Pay" loading="lazy"/></span>
+      <span className="payment-logo google-pay" aria-label="Google Pay">
+       <svg viewBox="0 0 116 40" role="img" aria-hidden="true" focusable="false">
+        <path d="M35 9.5A18.5 18.5 0 0 0 12 8" fill="none" stroke="#EA4335" strokeWidth="8" strokeLinecap="round"/>
+        <path d="M12 8A18.5 18.5 0 0 0 8 31" fill="none" stroke="#FBBC04" strokeWidth="8" strokeLinecap="round"/>
+        <path d="M8 31A18.5 18.5 0 0 0 37 34" fill="none" stroke="#34A853" strokeWidth="8" strokeLinecap="round"/>
+        <path d="M37 34A18.5 18.5 0 0 0 41 21H24" fill="none" stroke="#4285F4" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"/>
+        <text x="54" y="30" fill="#3C4043" fontFamily="Arial, Helvetica, sans-serif" fontSize="28" fontWeight="500">Pay</text>
+       </svg>
+      </span>
       <span className="payment-logo amazon-pay">amazon<span>pay</span><sup>*</sup></span>
       <span className="payment-logo visa">VISA</span>
       <span className="payment-logo mastercard"><i></i><i></i><b>mastercard</b></span>
