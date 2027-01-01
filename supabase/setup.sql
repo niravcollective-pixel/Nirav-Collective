@@ -281,3 +281,7 @@ drop function if exists public.get_nirav_customer_history();
 -- Guest order creation is a trusted server operation. Browser roles must not invoke this SECURITY DEFINER function directly.
 revoke all on function public.create_nirav_guest_order(text,text,text,text,text,jsonb) from public, anon, authenticated;
 grant execute on function public.create_nirav_guest_order(text,text,text,text,text,jsonb) to service_role;
+
+
+-- Reversible order archive for the NIRAV admin dashboard. Existing orders stay active.
+alter table public.orders add column if not exists archived_at timestamptz;
