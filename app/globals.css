@@ -1906,3 +1906,31 @@ footer.nirav-site-footer{display:grid;grid-template-columns:1.45fr repeat(3,minm
 @media(max-width:700px){
  .admin-dashboard-metrics article.sales>strong{font-size:clamp(21px,5vw,28px)}
 }
+
+
+/* Desktop-only layout: place the Bestsellers introduction above the product grid. */
+@media(min-width:901px){
+ .bestseller-section{
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+ }
+ .bestseller-intro{
+  display:grid;
+  grid-template-columns:minmax(210px,max-content) minmax(220px,1fr) auto;
+  grid-template-areas:
+   "eyebrow eyebrow eyebrow"
+   "title description action"
+   "filter filter filter";
+  align-items:end;
+  column-gap:24px;
+  row-gap:5px;
+  margin:0;
+ }
+ .bestseller-intro>.eyebrow{grid-area:eyebrow;margin:0 0 3px}
+ .bestseller-intro>h2{grid-area:title;margin:0;font-size:31px}
+ .bestseller-intro>p:not(.eyebrow){grid-area:description;margin:0;align-self:center}
+ .bestseller-intro>.button{grid-area:action;justify-self:end;white-space:nowrap}
+ .bestseller-intro>.active-filter{grid-area:filter;margin:0;font-size:10px;color:#927f70}
+ .bestseller-section>.product-grid{width:100%}
+}
