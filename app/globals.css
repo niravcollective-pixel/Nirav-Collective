@@ -1897,3 +1897,12 @@ footer.nirav-site-footer{display:grid;grid-template-columns:1.45fr repeat(3,minm
  .admin-archived-orders article>.order-status-pill{grid-column:2;grid-row:2;justify-self:end}
  .admin-archived-orders article>.admin-order-restore{grid-column:2;grid-row:3;justify-self:end}
 }
+
+
+/* Sales KPI — collected Razorpay payments, distinct from pending order value */
+.admin-dashboard-metrics article.sales{border-color:#d6e6d8;background:linear-gradient(145deg,#f4faf4,#fff)}
+.admin-dashboard-metrics article.sales>strong{color:#347047;font-size:clamp(24px,2.2vw,32px);white-space:nowrap}
+.admin-dashboard-metrics article.sales>small{color:#64836a}
+@media(max-width:700px){
+ .admin-dashboard-metrics article.sales>strong{font-size:clamp(21px,5vw,28px)}
+}

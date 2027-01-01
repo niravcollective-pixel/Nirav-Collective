@@ -51,6 +51,8 @@ export default function AdminPage(){
  const slideSections=Array.from({length:6},(_,i)=>sections.find(s=>s.section_key===`slide-${i+1}`));
  const pendingOrders=orders.filter(o=>o.status==="pending").length;
  const paymentPendingOrders=orders.filter(o=>o.payment_status==="pending").length;
+ const totalSales=[...orders,...archivedOrders].filter(o=>o.payment_status==="paid").reduce((sum,o)=>sum+Number(o.total_amount||0),0);
+ const salesLabel=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(totalSales);
  const selectedCustomer=customers.find(c=>c.id===selectedCustomerId)||null;
  const customerOrders=selectedCustomer?orders.filter(o=>o.customer_id===selectedCustomer.id||phoneDigits(o.customer_phone||"")===selectedCustomer.phone_normalized):[];
  const selectedOrder=customerOrders.find(o=>o.id===selectedOrderId)||customerOrders[0]||null;
@@ -145,7 +147,7 @@ export default function AdminPage(){
   <article><span>Total orders</span><strong>{orders.length}</strong><small><ClipboardList size={13}/> All orders received</small></article>
   <article className="pending"><span>Pending orders</span><strong>{pendingOrders}</strong><small>Awaiting confirmation or processing</small></article>
   <article><span>Payment pending</span><strong>{paymentPendingOrders}</strong><small>Orders awaiting payment</small></article>
-  <article><span>Customers</span><strong>{customers.length}</strong><small><Users size={13}/> Saved customer contacts</small></article>
+  <article className="sales"><span>Total sales</span><strong>{salesLabel}</strong><small>Payments successfully received</small></article>
  </div>
  <section className="admin-dashboard-panel"><div className="admin-panel-heading"><div><h2>Recent orders</h2><p>Orders placed through the NIRAV checkout.</p></div><div className="admin-order-panel-actions"><button onClick={()=>setShowArchivedOrders(v=>!v)}><RefreshCw size={14}/> {showArchivedOrders?"Hide":"Archived"} ({archivedOrders.length})</button><button onClick={()=>setTab("customers")}>Manage customers <Users size={15}/></button></div></div>
   {orders.length?<div className="admin-recent-orders">{orders.slice(0,6).map(o=><article key={o.id}><div><b>{o.order_number}</b><small>{o.customer_name||"Customer"} · {o.customer_phone}</small></div><span className={"order-status-pill "+o.status}>{o.status}</span><strong>₹{Number(o.total_amount||0).toLocaleString("en-IN")}</strong><button type="button" className="admin-order-remove" disabled={busy} onClick={()=>archiveOrder(o)} aria-label={"Remove order "+o.order_number} title="Remove order from active dashboard"><Trash2 size={14}/><span>Remove</span></button></article>)}</div>:<div className="admin-no-orders"><ClipboardList size={25}/><b>No active orders</b><p>New orders from website checkout will appear here. Removed orders remain available in the archive.</p></div>}
