@@ -48,6 +48,7 @@ create table if not exists public.homepage_sections (
 );
 
 alter table public.products add column if not exists images text[] not null default '{}';
+alter table public.homepage_sections add column if not exists mobile_image_url text not null default '';
 alter table public.products add column if not exists material text not null default '';
 alter table public.products add column if not exists occasion text not null default '';
 alter table public.products add column if not exists materials text[] not null default '{}';
