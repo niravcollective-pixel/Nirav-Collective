@@ -1929,8 +1929,8 @@ footer.nirav-site-footer{display:grid;grid-template-columns:1.45fr repeat(3,minm
  }
  .bestseller-intro>.eyebrow{grid-area:eyebrow;margin:0 0 3px}
  .bestseller-intro>h2{grid-area:title;margin:0;font-size:31px}
- .bestseller-intro>p:not(.eyebrow){grid-area:description;margin:0;align-self:center}
+ .bestseller-intro>p:not(.eyebrow):not(.active-filter){grid-area:description;margin:0;align-self:center}
  .bestseller-intro>.button{grid-area:action;justify-self:end;white-space:nowrap}
- .bestseller-intro>.active-filter{grid-area:filter;margin:0;font-size:10px;color:#927f70}
+ .bestseller-intro>p.active-filter{grid-area:filter;justify-self:start;align-self:start;margin:0!important;padding-top:2px;font-size:10px;color:#927f70;line-height:1.4}
  .bestseller-section>.product-grid{width:100%}
 }
